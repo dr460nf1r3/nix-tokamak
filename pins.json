@@ -1,0 +1,1133 @@
+{
+  "kde": {
+    "akonadi": {
+      "path": "pim/akonadi",
+      "rev": "52d329c063b1867b7d8b5129718a6cfe4875b56d",
+      "hash": "sha256-3OG2HAr1hqgeNlNX+M2akbkWs0ZVFruT1AvE60Q7ZG8=",
+      "version": "26.12.0-unstable-2026-12-31"
+    },
+    "akonadi-calendar": {
+      "path": "pim/akonadi-calendar",
+      "rev": "c4614b771c349a642b042328ab880fb2d58341c4",
+      "hash": "sha256-t1Cf/L/x9xd7Hgrv8Hrnzj87wNV9TzpKydOaHL7Jl+I=",
+      "version": "26.12.0-unstable-2026-12-31"
+    },
+    "akonadi-contacts": {
+      "path": "pim/akonadi-contacts",
+      "rev": "3e5cdcbaacd2f78f06ed8dabe369d5067d6081e0",
+      "hash": "sha256-mgxs9t3GhxV3qBt/HLlYLgci8BV+v6vX6MVdtUYGfHs=",
+      "version": "26.12.0-unstable-2026-12-31"
+    },
+    "akonadi-mime": {
+      "path": "pim/akonadi-mime",
+      "rev": "419bf856c72fc12f4906c4fac202533b877845ce",
+      "hash": "sha256-exazZxQOP3XRPp/9dPrTn+3LKBB3pwYvVLmVzn0gMO0=",
+      "version": "26.12.0-unstable-2026-12-29"
+    },
+    "akonadi-search": {
+      "path": "pim/akonadi-search",
+      "rev": "4c7cf7db8e473450355db25a26e24ab7fe291d3d",
+      "hash": "sha256-EFnGh+4CuuA6Bdsqd7wN0y4akOmys68KboGCnMjfMMI=",
+      "version": "26.12.0-unstable-2026-12-30",
+      "cargoHash": "sha256-54Ap/5YgizpR24EN/AlA16VfZ7ASEhnPDx1vViJXHNs="
+    },
+    "attica": {
+      "path": "frameworks/attica",
+      "rev": "adeaf0c73ff93ffa2331b2cc72180e0e7bba0f37",
+      "hash": "sha256-W2RIhMWWvfVEm7YR3Y6lKN2KReF2lcJ1lJXBGPkvgNU=",
+      "version": "6.33.0-unstable-2026-12-13"
+    },
+    "aurorae": {
+      "path": "plasma/aurorae",
+      "rev": "5d77b2e3d38840ffdfaed6be0b9c07d4d025927d",
+      "hash": "sha256-bk9ls8odfVOnSYiQAgD+2qjih2FiXRu0CP5GJz/JztA=",
+      "version": "6.8.4-unstable-2026-12-18"
+    },
+    "baloo": {
+      "path": "frameworks/baloo",
+      "rev": "99c746d8c527abbb18263435243408398818edf9",
+      "hash": "sha256-Qv3jwuHopmrux74/EkHuVAwmnVhnmWNd1wqiIeh12iU=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "bluedevil": {
+      "path": "plasma/bluedevil",
+      "rev": "becb236e8993beeb26f882ca639b74e667936f73",
+      "hash": "sha256-1zO4JxeZCP/buYu9gLJYL3RT7JBjxS9fA2M+Y3RZk2U=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "bluez-qt": {
+      "path": "frameworks/bluez-qt",
+      "rev": "f0daeccb9dbf68f692ad9ce595d3350bdffff43b",
+      "hash": "sha256-Pvow8jYc+heO9QSk1i3TaEPrV7EZuir/2RdXgpj60gQ=",
+      "version": "6.33.0-unstable-2026-12-25"
+    },
+    "breeze": {
+      "path": "plasma/breeze",
+      "rev": "5497295e0ed5d5b2b629504c3d60ec9c2742b58b",
+      "hash": "sha256-gSBMpS9RYUpd3xYx8S31Cvi2wpGdubkNrLMuLVtaOwc=",
+      "version": "6.8.4-unstable-2026-12-29"
+    },
+    "breeze-grub": {
+      "path": "plasma/breeze-grub",
+      "rev": "30e2d51d0f47fe18d7b0551e29757d1b8984ed58",
+      "hash": "sha256-VtYR/UcZTka9oCGHvAm/SpuDMsQqGcNOn8VlsE0lhZQ=",
+      "version": "6.8.4-unstable-2026-01-22"
+    },
+    "breeze-gtk": {
+      "path": "plasma/breeze-gtk",
+      "rev": "51132e1f40400c1431fd07d38f922f80766a1a79",
+      "hash": "sha256-H4ZHZcHy+DgkHVohq3pmFFJavZabZTohKmmF2ubMbUc=",
+      "version": "6.8.4-unstable-2026-12-01"
+    },
+    "breeze-icons": {
+      "path": "frameworks/breeze-icons",
+      "rev": "09b2fd2f32c284d23bc94c802772ebb97eab5706",
+      "hash": "sha256-UGFoQ+FK+Zs13fxJRuJ8QH/yVRddEHXnjsT6yTHM4p0=",
+      "version": "6.33.0-unstable-2026-12-28"
+    },
+    "breeze-plymouth": {
+      "path": "plasma/breeze-plymouth",
+      "rev": "c9ed747dac275f3165d84d892447458e7584f7cb",
+      "hash": "sha256-yOV2niKDbL32ycoVWv/3MP3aTMr3M+rFvoJhaL3sc/o=",
+      "version": "6.8.4-unstable-2026-09-14"
+    },
+    "cxx-rust-cssparser": {
+      "path": "libraries/cxx-rust-cssparser",
+      "rev": "855619191f3a57e3b5364322250316a4d5632ec5",
+      "hash": "sha256-tewCh2Dypkw3ByPmXRViW7kTXZmSoBF/4/wj7mbI2S0=",
+      "version": "1.1.0-unstable-2026-10-08",
+      "cargoHash": "sha256-gZY3Z/K3X8lWWW+TEmlZ25KUZ9AMnXAmKxDGXy3w+nE="
+    },
+    "discover": {
+      "path": "plasma/discover",
+      "rev": "ff67f1fb5088fd8e6e7a4827eaa0aefcd6c9336d",
+      "hash": "sha256-W6ngfwi1JgRsMgwiwMVb/JEInenIf8ZbOPPgnhNFboQ=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "dolphin": {
+      "path": "system/dolphin",
+      "rev": "a1c643dc84419d7c5f6257499adfea7665674872",
+      "hash": "sha256-1WxH1flGBw7HOz4Rwayh2ntWfMofvS9A0bDCLxyUytM=",
+      "version": "26.12.0-unstable-2026-12-31"
+    },
+    "drkonqi": {
+      "path": "plasma/drkonqi",
+      "rev": "20850e95f14b6ae2a56d2a19244f56d828d50dfe",
+      "hash": "sha256-F8SP9msY+4MDeLayLW0ZT6mJgSm2/qnZYCdP4C6Aexg=",
+      "version": "6.8.4-unstable-2026-12-28"
+    },
+    "extra-cmake-modules": {
+      "path": "frameworks/extra-cmake-modules",
+      "rev": "f24e14bfb085d85decec1f142f3c93d1464b53a4",
+      "hash": "sha256-obGWm8czLdnJy3Wq9UHlMofNlT75Xy95Fh3uZFRH6UQ=",
+      "version": "6.33.0-unstable-2026-12-24"
+    },
+    "flatpak-kcm": {
+      "path": "plasma/flatpak-kcm",
+      "rev": "1491733897f5a6112dc0d0bcfea264aa999d2a23",
+      "hash": "sha256-i8K/DYRaUvoYc0xmIgiYu14VHt0xIEEnlKA4s+4U4sM=",
+      "version": "6.8.4-unstable-2026-12-30"
+    },
+    "frameworkintegration": {
+      "path": "frameworks/frameworkintegration",
+      "rev": "6f613ce56bd9d2804d455ab8b200139aaaa69da1",
+      "hash": "sha256-vQY1zkf/hYyMUhxKqYqsL8OkUFHOyblRBZQUxOGm1jA=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "grantleetheme": {
+      "path": "pim/grantleetheme",
+      "rev": "6cb70001e1ccf05051f6292385b95081644e682b",
+      "hash": "sha256-casB/Qd11CpB24cilnlkpxBmFMveYZloiQw+7ZsLrSY=",
+      "version": "26.12.0-unstable-2026-12-30"
+    },
+    "gwenview": {
+      "path": "graphics/gwenview",
+      "rev": "68ddbbd356ed27938cddd202bd16649d81e4fd38",
+      "hash": "sha256-XvwXeEQuO8pZYhnqACmTLgUKtWASQnjDGcJxbW9+u4I=",
+      "version": "26.12.0-unstable-2026-12-30"
+    },
+    "kactivitymanagerd": {
+      "path": "plasma/kactivitymanagerd",
+      "rev": "84bb88c2efbeb12f4e0b14fa8cfe7e86a7373a93",
+      "hash": "sha256-vnAETiXPYacGtk68ur+s40lFAkyCbekdFyWGUt9aRJo=",
+      "version": "6.8.4-unstable-2026-12-13"
+    },
+    "kapidox": {
+      "path": "frameworks/kapidox",
+      "rev": "a2877dc47557e042b4edab94c1f5f4efe926378d",
+      "hash": "sha256-DJOxYCxq1XQPzkXRo7CFjXvAe62RlXXRWuFVZj1eC5U=",
+      "version": "6.33.0-unstable-2026-12-04"
+    },
+    "karchive": {
+      "path": "frameworks/karchive",
+      "rev": "e3fc49491c3a7268a80877a40ac5a9e9d826767d",
+      "hash": "sha256-M5+RgbUlNpmZqToa2GSwnQqBnkYlpSFKYTwbJlblnU8=",
+      "version": "6.33.0-unstable-2026-12-31"
+    },
+    "kate": {
+      "path": "utilities/kate",
+      "rev": "0ad582f8181dc776744500042918f5589cda1b66",
+      "hash": "sha256-2v4R7vaZ0Nlka9xkIMYmePbSdWhU726AfxDAEb9kjjc=",
+      "version": "26.12.0-unstable-2026-12-31"
+    },
+    "kauth": {
+      "path": "frameworks/kauth",
+      "rev": "1c500d5e0d7dc521462696ddff8cc573f4a05204",
+      "hash": "sha256-wpwED0iyE2TEprXxXaq6CShwtflUUR+FNqU4YkpisOc=",
+      "version": "6.33.0-unstable-2026-12-26"
+    },
+    "kbookmarks": {
+      "path": "frameworks/kbookmarks",
+      "rev": "389114e8b58d209cbc3630221ff0979b38ef1673",
+      "hash": "sha256-itCbRCfEh9HtPkuoLPf+dRMF+LTglAjgo0z60eeu710=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "kcalc": {
+      "path": "utilities/kcalc",
+      "rev": "276aeee424967da842ddf23d7c612a0e4bffcbd0",
+      "hash": "sha256-sp/HHESpcQ3zuB3iU6ATDZMU2B1zdOfyuAjM0hSHSC4=",
+      "version": "26.12.0-unstable-2026-12-29"
+    },
+    "kcalendarcore": {
+      "path": "frameworks/kcalendarcore",
+      "rev": "30958e9a07871e911bd47fff263cb0cf3531ba7a",
+      "hash": "sha256-3RdcaJ0gmw/phHA1oHK+taSC6x36bou+bv0hggDvMa8=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "kcalutils": {
+      "path": "pim/kcalutils",
+      "rev": "48c5c37a6665958d5e34a3ecfa0d4e4758bbcb43",
+      "hash": "sha256-9MBAOU70F869xh3sQCFp2HLd6+W6vU2+n2i9gtAQqGg=",
+      "version": "0-unstable-2026-12-08"
+    },
+    "kcmutils": {
+      "path": "frameworks/kcmutils",
+      "rev": "536ed4baa1f56fd9abc27b09c03b6712b135c5b9",
+      "hash": "sha256-MPz+HTrvUWkdA0A9erbhn2oBAl6/FEZR+rO6Oxj36lo=",
+      "version": "6.33.0-unstable-2026-12-19"
+    },
+    "kcodecs": {
+      "path": "frameworks/kcodecs",
+      "rev": "97e977c26d138c8db299944233b1f1087c916ff5",
+      "hash": "sha256-qv9jn6vX7NtTLfAGNw8GKFyXItYOxsvX9UwTmbLhJ6o=",
+      "version": "6.33.0-unstable-2026-12-20"
+    },
+    "kcolorscheme": {
+      "path": "frameworks/kcolorscheme",
+      "rev": "e3c47d0b4258d34a46600eefb90fba007af1c651",
+      "hash": "sha256-MQa+kS04Gi0XAoAeq+eNzUMUPQXSLnHZZFPk0yWRPYM=",
+      "version": "6.33.0-unstable-2026-12-14"
+    },
+    "kcompletion": {
+      "path": "frameworks/kcompletion",
+      "rev": "86c75f26a7a88dd557a798967bba419660456976",
+      "hash": "sha256-q/ZotN8ZlOQMbwTikb/VJRF7RXUAHRNQkav1U4KMVuA=",
+      "version": "6.33.0-unstable-2026-12-14"
+    },
+    "kconfig": {
+      "path": "frameworks/kconfig",
+      "rev": "6324f66b9c9e4a5adbbf76534e20d18f1e6486ce",
+      "hash": "sha256-sDP8EfQPdyUMsgMITuzGjcVQb7xZGc8ZaBu/LnrezJY=",
+      "version": "6.33.0-unstable-2026-12-31"
+    },
+    "kconfigwidgets": {
+      "path": "frameworks/kconfigwidgets",
+      "rev": "955cc39e191ba2d3d5dcfa63ecd58bb8ff044692",
+      "hash": "sha256-Y/I2GR/Xcn4qhRHGJmarn3zOz+9crYSoRA+b4HUXCxI=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "kcontacts": {
+      "path": "frameworks/kcontacts",
+      "rev": "cfe9c814d4f1813a0132573db01ea9d1d45556d7",
+      "hash": "sha256-JAPbh3sTT2mc56hdKHTf4yijVTkdpap5a8uuCSvG/RA=",
+      "version": "6.33.0-unstable-2026-12-31"
+    },
+    "kcoreaddons": {
+      "path": "frameworks/kcoreaddons",
+      "rev": "98ddce2d4a93baca7a87494ded544836b4964841",
+      "hash": "sha256-oI4xnBUuAH/8M9Y1fZYMv3bOHARfp1Gg8u8JDk9mvY0=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "kcrash": {
+      "path": "frameworks/kcrash",
+      "rev": "3dc8c334b6ad038fea27b57abc132f2d4c887198",
+      "hash": "sha256-o3742aBH52QUPKuyHt27GqbtKSkkLSKNtEmmyykI5LY=",
+      "version": "6.33.0-unstable-2026-12-14"
+    },
+    "kdav": {
+      "path": "pim/kdav",
+      "rev": "69659cba67f3ffde913812e36ac721de0ffd09b3",
+      "hash": "sha256-kss/bm1BtzJXvnTb99cgzJ53YydR/corp8xmj6i9weY=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "kdbusaddons": {
+      "path": "frameworks/kdbusaddons",
+      "rev": "2427ace964a481da57f59f9c4ac1fde408be470e",
+      "hash": "sha256-6kUtTqy3Zgp6DEEtRoTUVK8vxg0q/tB/KW6/hNiK0c0=",
+      "version": "6.33.0-unstable-2026-12-26"
+    },
+    "kde-cli-tools": {
+      "path": "plasma/kde-cli-tools",
+      "rev": "3aea289678d7f8c8fc1ba4d4143174ff1a74689b",
+      "hash": "sha256-ttYWOph2k8oaFpn/aIHL1ORQFfqo3oJNE1xSn5PYyMA=",
+      "version": "6.8.4-unstable-2026-12-30"
+    },
+    "kde-gtk-config": {
+      "path": "plasma/kde-gtk-config",
+      "rev": "5774414587449f5d327356e0960e7d2598260574",
+      "hash": "sha256-CoarE/CcB2CUDIfnWgNJJH4bvwkSRLi79F/ffg3vDK4=",
+      "version": "6.8.4-unstable-2026-12-26"
+    },
+    "kdeclarative": {
+      "path": "frameworks/kdeclarative",
+      "rev": "2c097eac7568f2027bb3954bcbd6a87874b66294",
+      "hash": "sha256-ljMuY8Md4FXkWHYZCceQNGpL78z/oA8ad+Epsl7biPU=",
+      "version": "6.33.0-unstable-2026-12-26"
+    },
+    "kdecoration": {
+      "path": "plasma/kdecoration",
+      "rev": "d79a132dff4aed18ccfc94de08f8237e6711a85c",
+      "hash": "sha256-NBw0KUXIKYNxLRz21N88M5Q1TXeL+Gh2bAchAwNgufo=",
+      "version": "6.8.4-unstable-2026-12-26"
+    },
+    "kded": {
+      "path": "frameworks/kded",
+      "rev": "10deb636cbd505bddf83eb2524f11134e129fbed",
+      "hash": "sha256-ph/JMfpWnEe5fIX2+K1rPWNsN0z9xJ5Ewr6R03rkddw=",
+      "version": "6.33.0-unstable-2026-12-29"
+    },
+    "kdepim-addons": {
+      "path": "pim/kdepim-addons",
+      "rev": "eab31f3b173663f7ba2f1961ec31f704ad8eccfe",
+      "hash": "sha256-XM+0xtpeAqHcyEOY8zQQsZcjLVBPHm+8KP6Y1Vv0K1E=",
+      "version": "26.12.0-unstable-2026-12-31",
+      "cargoHash": "sha256-t62ThhOFWIqk+tgq+0ERSni2at+c1/9VHG88if6xG7A="
+    },
+    "kdepim-runtime": {
+      "path": "pim/kdepim-runtime",
+      "rev": "ccf9150e803c3b37c6a37d51bf61d9c7d71ea41d",
+      "hash": "sha256-CkUSdRWxuVtXr4HCyobmhBC4LH2yML7yoWHYRAz2aAg=",
+      "version": "26.12.0-unstable-2026-12-31"
+    },
+    "kdeplasma-addons": {
+      "path": "plasma/kdeplasma-addons",
+      "rev": "6ce087b2a99fd2ceffc7bf0bf3c570dd1c682666",
+      "hash": "sha256-aTQMSdvJhVoZVMFdJ6DyV/3Fb3Wu/qY6ngkDqjhKflw=",
+      "version": "6.8.4-unstable-2026-12-31",
+      "cargoHash": "sha256-WluUQ9bXIJKJ6fUTeeyXSa7Lukm7xlkd0LX8RGoLMiM="
+    },
+    "kdesu": {
+      "path": "frameworks/kdesu",
+      "rev": "595b7b11a52ac5f38e23f2e20c2617aef1b9afd9",
+      "hash": "sha256-XOu6VRXBW36IbwZq0SbZipOpBeZ8IzOJmHGIBawbkwI=",
+      "version": "6.33.0-unstable-2026-12-14"
+    },
+    "kdnssd": {
+      "path": "frameworks/kdnssd",
+      "rev": "0a07805ecaf289d8b86e1257faba02804055fd42",
+      "hash": "sha256-iJkyOAGcu8MRJTiJoiFt8Y1QQvIUbiG7u7bras3mSjA=",
+      "version": "6.33.0-unstable-2026-12-07"
+    },
+    "kdoctools": {
+      "path": "frameworks/kdoctools",
+      "rev": "b852cb7edbdd7fcc2d919453abc4d4d7e22e06a5",
+      "hash": "sha256-b24txFy9Gv4pNs0WGTqYKRT5FNQncJIzpGmMcYWSb8Q=",
+      "version": "6.33.0-unstable-2026-12-29"
+    },
+    "kfilemetadata": {
+      "path": "frameworks/kfilemetadata",
+      "rev": "0846369df02caffa7b4ac3d7ae9ca9ff27787c15",
+      "hash": "sha256-7hRZ/41GVXxlgLGlttpsxPiAtDMYcQfvGCbztYHO6BM=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "kglobalaccel": {
+      "path": "frameworks/kglobalaccel",
+      "rev": "1dde92bd3a336c2965f068acf2b84cbf0c8ad11a",
+      "hash": "sha256-9TXoT5YbUMaLzVR9c6sF5q/g3uYv2BZntGhEXt0pqlY=",
+      "version": "6.33.0-unstable-2026-12-26"
+    },
+    "kglobalacceld": {
+      "path": "plasma/kglobalacceld",
+      "rev": "9a37d7a11be2d2c0cf60347b0b884881ced18d84",
+      "hash": "sha256-p110ahzUeuugwc4Y/r4H29Zohckfb3nmRklr4pU7XME=",
+      "version": "6.8.4-unstable-2026-12-26"
+    },
+    "kguiaddons": {
+      "path": "frameworks/kguiaddons",
+      "rev": "7d8846b4477c1d0d5c539bb06de7bd8bb623a99e",
+      "hash": "sha256-NTSfaCmwtTVrVtAxTN/7OI7P5O3NRuv/n5UZl798Mec=",
+      "version": "6.33.0-unstable-2026-12-23"
+    },
+    "kholidays": {
+      "path": "frameworks/kholidays",
+      "rev": "0085c890d4a335b76f42c8f7ba501c756e09ca13",
+      "hash": "sha256-xxchtz9anNXnz0UlcamHs3zDbEMX4nsFAHeE+LBFHEw=",
+      "version": "6.33.0-unstable-2026-12-27"
+    },
+    "ki18n": {
+      "path": "frameworks/ki18n",
+      "rev": "8a42e5d41e879e02bbe1e1b32bf7fe90efe937ea",
+      "hash": "sha256-iAl5s2Ztj6vthF4HWG+MfY8QLszGcUzy3rdScsxG6tw=",
+      "version": "6.33.0-unstable-2026-12-18"
+    },
+    "kiconthemes": {
+      "path": "frameworks/kiconthemes",
+      "rev": "222176c043efc4316bc3ff6c866cb3dfca64a3f6",
+      "hash": "sha256-p6GgB9aCozygbJbSUfdrIRHkcmi1/hXeYsUt+xaUiUw=",
+      "version": "6.33.0-unstable-2026-12-27"
+    },
+    "kidentitymanagement": {
+      "path": "pim/kidentitymanagement",
+      "rev": "dc59eae497d29c57d8abc15b0a44adf46f983120",
+      "hash": "sha256-+3dEawm0JJWfFoRtqPlzhoFKOICpcfnN6wm/fucnTik=",
+      "version": "26.12.0-unstable-2026-12-23"
+    },
+    "kidletime": {
+      "path": "frameworks/kidletime",
+      "rev": "d34a46a304ad9166688566e87f3e5b02213ea856",
+      "hash": "sha256-ErzMzBlOlXgiqmEXLrZBffttXMDqddxdX/2snfqmkVc=",
+      "version": "6.33.0-unstable-2026-12-04"
+    },
+    "kimageformats": {
+      "path": "frameworks/kimageformats",
+      "rev": "34e02756a5708c9bb672c222ddea965af3f8d260",
+      "hash": "sha256-6m6OcRq5E2U7JIdcwxm0xagYwP3HeYVEsAvF5mXObwg=",
+      "version": "6.33.0-unstable-2026-12-24"
+    },
+    "kimap": {
+      "path": "pim/kimap",
+      "rev": "7670a07ce75de341d58247dd9199bf8b56e4d9db",
+      "hash": "sha256-IiIfUG3vFHCx84jNG6EK5FUkqMtoFQwjG/F+rV7wses=",
+      "version": "26.12.0-unstable-2026-12-30"
+    },
+    "kinfocenter": {
+      "path": "plasma/kinfocenter",
+      "rev": "fbc81786d3fd08f5faafdbd22342c554429ff8a2",
+      "hash": "sha256-vtRFpg4OmEM/tGuEn0LTqtAgLljUHq9GqjDyZTNcauk=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "kio": {
+      "path": "frameworks/kio",
+      "rev": "a76227ca72b3ba5dd8dde068ca947638ebc6ff6a",
+      "hash": "sha256-zu+YxqTeLPBa283h1htuOpj5qvj05A5hvghVPG17pOU=",
+      "version": "6.33.0-unstable-2026-12-31"
+    },
+    "kio-admin": {
+      "path": "system/kio-admin",
+      "rev": "214952aa619c63e4541bff12148faeed3f51f3b3",
+      "hash": "sha256-UORCgfCcJdXgndySfSePAEYd+p+n3QyerYFK38GTE18=",
+      "version": "26.12.0-unstable-2026-12-26"
+    },
+    "kio-extras": {
+      "path": "network/kio-extras",
+      "rev": "e5721cd7a60ca45263c5c9f6a9cfe478703e2347",
+      "hash": "sha256-95ieXQTk1rGmLUBCSuR8mqlMZB9LlSkg0psfghIXJn8=",
+      "version": "26.12.0-unstable-2026-12-31"
+    },
+    "kirigami": {
+      "path": "frameworks/kirigami",
+      "rev": "0630023370f1db263af6a42044fb7a2c0c402f59",
+      "hash": "sha256-7mzPmSZ7dyNYB7LqkNkFUKdSTDXHlohffgKHWzMHZ8A=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "kirigami-addons": {
+      "path": "libraries/kirigami-addons",
+      "rev": "97db4deceacc6c8b5f7947b3768ab812470b86cf",
+      "hash": "sha256-Ct2XK6Sli4AQRJ4kF/ZOfwM0s1nI1x54otbPoKOWq48=",
+      "version": "1.16.2-unstable-2026-12-30"
+    },
+    "kitemmodels": {
+      "path": "frameworks/kitemmodels",
+      "rev": "539ca32ea9b0c99b22247d9631e75f1ab0785493",
+      "hash": "sha256-cNxnt6Z4iNVsz5szFPlKwSrY+ZGbUe0D0WFyW5z+8uA=",
+      "version": "6.33.0-unstable-2026-12-28"
+    },
+    "kitemviews": {
+      "path": "frameworks/kitemviews",
+      "rev": "b77465aca8a48cc443d81fe3af63a52c68c94b41",
+      "hash": "sha256-VJgQRrVbuVXBxG5ICBjNVA9IQAtc2CSu6hiA13e4lTk=",
+      "version": "6.33.0-unstable-2026-12-14"
+    },
+    "kjobwidgets": {
+      "path": "frameworks/kjobwidgets",
+      "rev": "90b3e1359f252766efac2abf785fd575e7721db1",
+      "hash": "sha256-7pFHVStqtrGS/xLoYWMTBI18xrN4lf2Su+i1b4lOMkI=",
+      "version": "6.33.0-unstable-2026-12-23"
+    },
+    "kldap": {
+      "path": "pim/kldap",
+      "rev": "6124cef097665bed2b87686eeab689f0fe36d954",
+      "hash": "sha256-f5bamyu9thKuKS4WH71YAZvcIxKoRsE5GcpTP0WG4hI=",
+      "version": "26.12.0-unstable-2026-12-30"
+    },
+    "kmail-account-wizard": {
+      "path": "pim/kmail-account-wizard",
+      "rev": "49991058d7cc9a62de8856bce22c799af6748b80",
+      "hash": "sha256-aGQVbgmYnKhfoiVSqzaMB6XozKlFUtAgI1vGzuXQH1I=",
+      "version": "26.12.0-unstable-2026-12-30"
+    },
+    "kmailtransport": {
+      "path": "pim/kmailtransport",
+      "rev": "92c23ae39e0618424193fd52ef60bc0262adbc36",
+      "hash": "sha256-tzwE23aBcOrKosfsdGfQ3w4YdWu2FFMUvbXXBGe/y8k=",
+      "version": "26.12.0-unstable-2026-12-30"
+    },
+    "kmbox": {
+      "path": "pim/kmbox",
+      "rev": "670bb9ff5acc1ef2f272f6f36985f983d74025ae",
+      "hash": "sha256-bSpzaBA+072QO+hkMP/oidnQJjfVYgz3g+4sHZf5slM=",
+      "version": "26.12.0-unstable-2026-12-14"
+    },
+    "kmenuedit": {
+      "path": "plasma/kmenuedit",
+      "rev": "67c8fa52b50d594f71912a3621109a37e040dac0",
+      "hash": "sha256-IUEfppH7V6Hrd6fu0CzeCXNFVhvjYOJmO9tPn/G+wKQ=",
+      "version": "6.8.4-unstable-2026-12-30"
+    },
+    "kmime": {
+      "path": "pim/kmime",
+      "rev": "1e24523fdfe9777090e71d36abaf7f54c424cab8",
+      "hash": "sha256-5phEHT/jSEMM5YSABCbAelMqeL+3d4D4T4C4tt7Hym0=",
+      "version": "6.33.0-unstable-2026-12-26"
+    },
+    "knewstuff": {
+      "path": "frameworks/knewstuff",
+      "rev": "145de1682fe77e085c007394f7ba30f41170e1b5",
+      "hash": "sha256-JYfOjf9JxZ64w/bjoCY1AW68Hcr/NXln1FRPufH3J30=",
+      "version": "6.33.0-unstable-2026-12-26"
+    },
+    "knighttime": {
+      "path": "plasma/knighttime",
+      "rev": "41b0ca9427140b5ac190137c4d0d4b1136515547",
+      "hash": "sha256-9ASpCZ14WtvAFZcJ+Nod2idEAS1CKGW2MlFrSW4WLJw=",
+      "version": "6.8.4-unstable-2026-12-23"
+    },
+    "knotifications": {
+      "path": "frameworks/knotifications",
+      "rev": "025b6d5d2044aaf9129b538f2482197f1eaad3ce",
+      "hash": "sha256-EJRNTlQA+7ZZ96hmEXQsiIaegveJBZt9Tpw9ffzxL4k=",
+      "version": "6.33.0-unstable-2026-12-24"
+    },
+    "knotifyconfig": {
+      "path": "frameworks/knotifyconfig",
+      "rev": "316fc2ea14758bfc35787694c8f0cf233f88a319",
+      "hash": "sha256-3u33ucymwddPkPml5mJTj99nHEWRxvWFvA66OoQxP7M=",
+      "version": "6.33.0-unstable-2026-12-16"
+    },
+    "konsole": {
+      "path": "utilities/konsole",
+      "rev": "012b527dbe7a98902f6004895251e971f170b08f",
+      "hash": "sha256-UnsOWX/7RJ30xu8nKeXwsGpmZh7jJHfW3QAKAtYIcXQ=",
+      "version": "26.12.0-unstable-2026-12-31"
+    },
+    "kpackage": {
+      "path": "frameworks/kpackage",
+      "rev": "d2082fec605ea78ca3e8ee5a1f0c8bb37db2f266",
+      "hash": "sha256-JqzgLdTKP5TBecybgYT8+opoRif4/yELPQM7eLmD3pw=",
+      "version": "6.33.0-unstable-2026-12-29"
+    },
+    "kparts": {
+      "path": "frameworks/kparts",
+      "rev": "d556e33065a6a7758c9c4c95e60fe9b3866bc7c3",
+      "hash": "sha256-x8B54HQGmBnFc7k6rzN6xOlD4YWoJOxxwkh4eDc9zII=",
+      "version": "6.33.0-unstable-2026-12-26"
+    },
+    "kpeople": {
+      "path": "frameworks/kpeople",
+      "rev": "681f82817a3b4036f90b41eacab9dfe6946c7d91",
+      "hash": "sha256-5gylqKf7GmdoDVUKhWRFqbpFW9t0K0+m9wq5nM4gj6U=",
+      "version": "6.33.0-unstable-2026-12-18"
+    },
+    "kpipewire": {
+      "path": "plasma/kpipewire",
+      "rev": "aadff065f2314cdd5519312276f1d07b9c963360",
+      "hash": "sha256-ZzqfnX9MNUWfmx/ZV71BRfu7QdwW8mz1ecWEGwEhetc=",
+      "version": "6.8.4-unstable-2026-12-22"
+    },
+    "kplotting": {
+      "path": "frameworks/kplotting",
+      "rev": "914ae4ef2b81d36cb2e464d6d25bd67c5304a0ab",
+      "hash": "sha256-ONfcSJ/bvVPMYkC2u4USViljAFq26W1gF0LWS63EDXE=",
+      "version": "6.33.0-unstable-2026-12-04"
+    },
+    "kpty": {
+      "path": "frameworks/kpty",
+      "rev": "1d1aa16d0a395df11bee9fa62ca61f3b5e0f7f46",
+      "hash": "sha256-01TjblaDfNe5t6e5D7BH9x/oKURdHajJpS1mAjEYxQo=",
+      "version": "6.33.0-unstable-2026-12-15"
+    },
+    "kquickcharts": {
+      "path": "frameworks/kquickcharts",
+      "rev": "7a3e5ee5d19c5a6add4c3669f9467ddf9e0953c2",
+      "hash": "sha256-cYIPZULDyrGXlC3iLTT1zz5GllVRw5kEnyEAPUgjGsA=",
+      "version": "6.33.0-unstable-2026-12-10"
+    },
+    "krdp": {
+      "path": "plasma/krdp",
+      "rev": "0849586ff6051a202d817bc9cc9657deda1b8914",
+      "hash": "sha256-3p0ko6+mr4Vj8/JqNLrFaPUtX3lViNOOWPV9pNeMkvk=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "krunner": {
+      "path": "frameworks/krunner",
+      "rev": "a7b799163416115c13f43d3f898b19ff94de60d6",
+      "hash": "sha256-YUKO3WhfBXaMIoU29pHXs3QF88Ullmg4hhwzsBSMax4=",
+      "version": "6.33.0-unstable-2026-12-21"
+    },
+    "kscreen": {
+      "path": "plasma/kscreen",
+      "rev": "78e9ff781ecd06bb107bd83d0188bc06df3d4c44",
+      "hash": "sha256-Weo9G5Hzwfo3wwWewRwZmW65B5TvMavuPzfT5RVhh+A=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "kscreenlocker": {
+      "path": "plasma/kscreenlocker",
+      "rev": "64f112fb38d62cee723be0d46b7b17a1fc872c9e",
+      "hash": "sha256-psPyPVzXa5iCl+6cibGeC1e4q+qk/apSo8HHuEZeQ4Y=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "kservice": {
+      "path": "frameworks/kservice",
+      "rev": "03b2d0838bac84427194bcb011638d99e93e4eca",
+      "hash": "sha256-zYYaUs+gk2nb9qj/XJ6muW1YRaedToUcW1EvJqyqIxs=",
+      "version": "6.33.0-unstable-2026-12-29"
+    },
+    "ksmtp": {
+      "path": "pim/ksmtp",
+      "rev": "53d277f2e8ebfaeef6b35b6a753468b3a87d5164",
+      "hash": "sha256-HclIroGL4V794tM9D79yl+Klz2Sd0zQQs9qHVM3XXBo=",
+      "version": "26.12.0-unstable-2026-12-26"
+    },
+    "ksshaskpass": {
+      "path": "plasma/ksshaskpass",
+      "rev": "47041f1e7d6bf16f629a29cd64b4d0c0bf85ae95",
+      "hash": "sha256-YFEk34+juNJ7B9OZt5SR2e4/BSnMQpi1vJDBKfFHZB0=",
+      "version": "6.8.4-unstable-2026-12-22"
+    },
+    "kstatusnotifieritem": {
+      "path": "frameworks/kstatusnotifieritem",
+      "rev": "0887ca895480c6925254d9792bf16e3473a6173b",
+      "hash": "sha256-ItB65v3eWVjN68+ypZAn35dmSeeoJn2J8G9XwMVA3zE=",
+      "version": "6.33.0-unstable-2026-12-19"
+    },
+    "ksvg": {
+      "path": "frameworks/ksvg",
+      "rev": "c881dd067cf0ca6d0018b6b16be7106a6154ee6c",
+      "hash": "sha256-UuOz9pTWtLlmglWDfxfvwvBpNFcUzqe80r1k7dsFExM=",
+      "version": "6.33.0-unstable-2026-12-18"
+    },
+    "ksystemstats": {
+      "path": "plasma/ksystemstats",
+      "rev": "99831b805101a7c28a97bce0428d6de022f2cff2",
+      "hash": "sha256-EL4qyOfnxy5sPlxurMgqrZyWzNPzg87BjW5jI0Naz0w=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "ktextaddons": {
+      "path": "libraries/ktextaddons",
+      "rev": "ea9c7671194edfda0e3de7662f9f88ad82f631de",
+      "hash": "sha256-ifi0nNcPSrEjMkukVk0Fri3cF6PVW9lAra4QkSiXf7o=",
+      "version": "2.3.1-unstable-2026-12-31"
+    },
+    "ktexteditor": {
+      "path": "frameworks/ktexteditor",
+      "rev": "450b5e11db9982a3e80eb8d0ba09eb7127eb52db",
+      "hash": "sha256-LHnReP0ukMDsgF26cF4uJjU4eubZws0KV9RPZjbMd9o=",
+      "version": "6.33.0-unstable-2026-12-31"
+    },
+    "ktexttemplate": {
+      "path": "frameworks/ktexttemplate",
+      "rev": "b70bf0420c0ecb2ab33ae8c6595d168d37561872",
+      "hash": "sha256-FODi6xND+ReFIspyRqDmmB/BYwDMYlPTzIuFy4PIkvo=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "ktextwidgets": {
+      "path": "frameworks/ktextwidgets",
+      "rev": "c3b94a2126dff440eb6b3e3fc305cee1a9fff38d",
+      "hash": "sha256-a0A7j0B6hPXRRumkFa33yGdOXB3pqW+FXGsUfqXo0xA=",
+      "version": "6.33.0-unstable-2026-12-15"
+    },
+    "kunitconversion": {
+      "path": "frameworks/kunitconversion",
+      "rev": "8a5f816027567e584848f4b3fbad952632880561",
+      "hash": "sha256-E2AjLx//KKV5ksoSyhaMsDZT2IVtkgnyb5rSlJy2Gf0=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "kup": {
+      "path": "plasma/kup",
+      "rev": "6f68713b57d9d13fa200c1bcedf2c526617667d1",
+      "hash": "sha256-8cF90vyPZEYOLQO2ANbpZGelNjhs83yTkJFlQo+hO8w=",
+      "version": "6.8.4-unstable-2026-12-26"
+    },
+    "kuserfeedback": {
+      "path": "frameworks/kuserfeedback",
+      "rev": "06c6d7416da8312c1099f12b1a45a30120ec5e6a",
+      "hash": "sha256-QEhDq5SBf8x9JQ2j6YgMlLMOQf9mItxJ6M5zTgacLeo=",
+      "version": "6.33.0-unstable-2026-12-26"
+    },
+    "kwallet": {
+      "path": "frameworks/kwallet",
+      "rev": "b6a198cbb8e18549447a141a4b0536fe222bb327",
+      "hash": "sha256-5gAIba1dvzr6O9sMsLbIDTM0bgGP3n+N6c3+8Xg/C0I=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "kwallet-pam": {
+      "path": "plasma/kwallet-pam",
+      "rev": "6013e535c8524a88aef1358bbfe37037c5bf53f7",
+      "hash": "sha256-IQ64xd3dFyV+fk1NIw/Lz1TCinBTy8Tt+kPH86hagpo=",
+      "version": "6.8.4-unstable-2026-12-07"
+    },
+    "kwayland": {
+      "path": "plasma/kwayland",
+      "rev": "b3edad055cb3afbd8ba323b6048d23efa7441c80",
+      "hash": "sha256-R6PakDi/he6+D2s6qJ+vR2NT8RnDGJ7O1c7hgMOXqt4=",
+      "version": "6.8.4-unstable-2026-12-17"
+    },
+    "kwayland-integration": {
+      "path": "plasma/kwayland-integration",
+      "rev": "5e970a50f8b2ed2b52e3acc4c66c1a8f5b698e5a",
+      "hash": "sha256-BTtAytvs6hGOTWW+vJQKHNYEUwm00FSr6eMlEFpAHvM=",
+      "version": "6.8.4-unstable-2026-09-14"
+    },
+    "kwidgetsaddons": {
+      "path": "frameworks/kwidgetsaddons",
+      "rev": "1343e679a7fa093f76539bd87613e221f7d25c79",
+      "hash": "sha256-/tpwZMbjIy3PPQez5H0L3QMsHzjYqTPdk2lEpjZAbQA=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "kwin": {
+      "path": "plasma/kwin",
+      "rev": "542171f72349698596f777a73d2cf2d958c82ebf",
+      "hash": "sha256-XAZSxmzai9TM40etrz4TFZtkq9sooIjMOW92N5ORqqk=",
+      "version": "6.8.4-unstable-2026-12-30"
+    },
+    "kwindowsystem": {
+      "path": "frameworks/kwindowsystem",
+      "rev": "55cc5d5dd995af5d81017fc51d26b5c257b6de9e",
+      "hash": "sha256-3xmr0PNFkn+2XnQsbWyHp3EoAH+X+Eig8I1/1RKAN4c=",
+      "version": "6.33.0-unstable-2026-12-13"
+    },
+    "kwrited": {
+      "path": "plasma/kwrited",
+      "rev": "c557abb5983d323b3fb4175c39be98f288dbb535",
+      "hash": "sha256-OMb4y4iG0qce18maNb0rfI/98ag88mzqv4xLa/4hToo=",
+      "version": "6.8.4-unstable-2026-12-23"
+    },
+    "kxmlgui": {
+      "path": "frameworks/kxmlgui",
+      "rev": "26c5f8ffad098b5aaece9fb5456cc33db78b7332",
+      "hash": "sha256-kFsJrLiBTX2BO28LlpM/RU/IImRmAZ9viHFfBNWbBKY=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "layer-shell-qt": {
+      "path": "plasma/layer-shell-qt",
+      "rev": "fb6380a1e167096fc69f33aa296177c393940ad7",
+      "hash": "sha256-hcqtNQpotzUtT2S/K8SHa2ugVn+ZkgJK1sgOOlSVY38=",
+      "version": "6.8.4-unstable-2026-12-21"
+    },
+    "libkdepim": {
+      "path": "pim/libkdepim",
+      "rev": "410df035508d430d749255404e06930728a6cf1a",
+      "hash": "sha256-GVDOrCHo97NzvJbqOnjE5/vgYRKnj/lj0QQ49jcACRQ=",
+      "version": "26.12.0-unstable-2026-12-30"
+    },
+    "libkgapi": {
+      "path": "pim/libkgapi",
+      "rev": "50294ef0990e43aab1755dc81ed7d4ed1374509e",
+      "hash": "sha256-l/TFtbuEh9/rZmy9apBDSgge2X9pK2VpRKdRNyiSqdQ=",
+      "version": "26.12.0-unstable-2026-12-31"
+    },
+    "libkleo": {
+      "path": "pim/libkleo",
+      "rev": "7c1aae05a8ac5301befc6f460e2602acaa90d97e",
+      "hash": "sha256-iPcyxszCmi9kWmiCFX17JmMyJD/qfATPav6NYdqCtEY=",
+      "version": "26.12.0-unstable-2026-12-31"
+    },
+    "libkscreen": {
+      "path": "plasma/libkscreen",
+      "rev": "eafdb00dac29d0821097dff4d0e5b75c3f4d1e43",
+      "hash": "sha256-sx2DNzxuM0hJeH/FaTBY+LEckL1tNK4oPSflUXWq1es=",
+      "version": "6.8.4-unstable-2026-12-18"
+    },
+    "libksieve": {
+      "path": "pim/libksieve",
+      "rev": "f6f0f4a0384638254afdcf934f35a62fa7ed4c71",
+      "hash": "sha256-c9bUhcAduSFXNT/ZLvls+iYYWlNpHJPSBD3HwcCZTYo=",
+      "version": "26.12.0-unstable-2026-12-31"
+    },
+    "libksysguard": {
+      "path": "plasma/libksysguard",
+      "rev": "ea4bce3d0759ef9cea975375d60d8a58409092c1",
+      "hash": "sha256-HJeBg8IcTVMm4OLA3Paqq9lCtqV/dhsIWh1EMSSq1Ek=",
+      "version": "6.8.4-unstable-2026-12-28"
+    },
+    "libplasma": {
+      "path": "plasma/libplasma",
+      "rev": "d5605cd574090436bd5e496f5bca41dde1e26eeb",
+      "hash": "sha256-TWETL/TRrV5CBclFGutRdUvBdtlKkBErQol/R6ONwWk=",
+      "version": "6.8.4-unstable-2026-12-30"
+    },
+    "merkuro": {
+      "path": "pim/merkuro",
+      "rev": "f92861050f74668100eaf4cd5aab93b35b79d214",
+      "hash": "sha256-8+s7Xmbti1n0Ct/irxWv1bRey/tIdi7zQ6xJgDAOAQg=",
+      "version": "26.12.0-unstable-2026-12-31"
+    },
+    "milou": {
+      "path": "plasma/milou",
+      "rev": "fbcd764364256b5380b6a3ad610b47fb4c7aa132",
+      "hash": "sha256-h0cWUdV5wET5KmzmRvymcVhivInwLOalj54HlsFXS2c=",
+      "version": "6.8.4-unstable-2026-12-23"
+    },
+    "mimetreeparser": {
+      "path": "pim/mimetreeparser",
+      "rev": "d2d4744c2af2f90ff452bca2c7033a332b97b113",
+      "hash": "sha256-HHu00dehLaY2RM3W0Sjx3rVMWuTHQcdeOJwZvxzvNk8=",
+      "version": "26.12.0-unstable-2026-12-31"
+    },
+    "modemmanager-qt": {
+      "path": "frameworks/modemmanager-qt",
+      "rev": "78041dc77987f5f1f8bda8c7980e6732c639ea88",
+      "hash": "sha256-fN01mP0L35SC+0DkIy1qEieVASWOFQ5DmIMOE0QkMWY=",
+      "version": "6.33.0-unstable-2026-12-18"
+    },
+    "networkmanager-qt": {
+      "path": "frameworks/networkmanager-qt",
+      "rev": "b60a941945b9310059be0ce1f32b8814ae28af5e",
+      "hash": "sha256-omy2bxmcaO1Dtsx+2cc6n3h9bcHqxyIdkQEW8YVMI3w=",
+      "version": "6.33.0-unstable-2026-12-18"
+    },
+    "ocean-sound-theme": {
+      "path": "plasma/ocean-sound-theme",
+      "rev": "0fb809c1857300f8088d8c960fcfc13857f28819",
+      "hash": "sha256-nOc+ZAso2US0xFVVLXgXS/IL6dTrKqUKYYdOu2iiRto=",
+      "version": "6.8.4-unstable-2026-12-26"
+    },
+    "okular": {
+      "path": "graphics/okular",
+      "rev": "f69df8cd9736249d1f7712100b5b2f52f175dd20",
+      "hash": "sha256-0UZ/e4lzHEYNDPExFXmEZjeivwwzua/jHhCfzeJGvJA=",
+      "version": "26.12.0-unstable-2026-12-30"
+    },
+    "oxygen": {
+      "path": "plasma/oxygen",
+      "rev": "bc3d48aeb1e73f2cb3b1c23a8f84092d65c76217",
+      "hash": "sha256-oWJsv4c+YVEigT3sgdVI7x84FDr+RHzFJvzQ0pEofoc=",
+      "version": "6.8.4-unstable-2026-12-30"
+    },
+    "oxygen-icons": {
+      "path": "frameworks/oxygen-icons",
+      "rev": "afb80e6930b130116ea379c9f1867fac8ebb9665",
+      "hash": "sha256-b11FgedA2DMFwTZnrFXyx3GA0bRagau1iO1DvlpGQlo=",
+      "version": "6.33.0-unstable-2026-12-26"
+    },
+    "oxygen-sounds": {
+      "path": "plasma/oxygen-sounds",
+      "rev": "182652faa3cf89c61b981596898bfc1b358cb307",
+      "hash": "sha256-TNhu09hImd2m7TYyoHeddNbCYQJv5uQRIUqZeq/CFFg=",
+      "version": "6.8.4-unstable-2026-12-07"
+    },
+    "pimcommon": {
+      "path": "pim/pimcommon",
+      "rev": "ccedbdc4620a6207d5298cee27f6988ac05f0112",
+      "hash": "sha256-rkS7HajEDBRmH8UyfhkEiw42xWVzM3A45nuyq1J/EEw=",
+      "version": "26.12.0-unstable-2026-12-30"
+    },
+    "plasma-activities": {
+      "path": "plasma/plasma-activities",
+      "rev": "0c352dd7a9ebafe969ada5e3147b6373db2f53fd",
+      "hash": "sha256-yZYumSJZTD6WPud3U9n8+LYUnfE8SIZqw5xT/Ipu92E=",
+      "version": "6.8.4-unstable-2026-11-09"
+    },
+    "plasma-activities-stats": {
+      "path": "plasma/plasma-activities-stats",
+      "rev": "a38633a0900ea006380fd784ffc03eae4225712f",
+      "hash": "sha256-phA5idDmFNpgHBZRWTs+AXWnuiypOIhbOnjrUbZWGdE=",
+      "version": "6.8.4-unstable-2026-11-09"
+    },
+    "plasma-bigscreen": {
+      "path": "plasma/plasma-bigscreen",
+      "rev": "e7af819d9f65d9c3e02df1431fc233fdbe45f2da",
+      "hash": "sha256-QV6Z/DSPfW9a0EDKJYXS/UjpGPXdXwSqgyFBxapjVKc=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "plasma-browser-integration": {
+      "path": "plasma/plasma-browser-integration",
+      "rev": "1b59722bba4ba4938183f62432d37df2e3068d20",
+      "hash": "sha256-BKm9HZRNSHWIzli6BfS6dEWD4vBZ0/ijm0SnzHT/dZw=",
+      "version": "6.8.4-unstable-2026-12-30"
+    },
+    "plasma-desktop": {
+      "path": "plasma/plasma-desktop",
+      "rev": "d40cdb5574e6cf9dea91151470d6a387c467b196",
+      "hash": "sha256-bQihCC2b3T7g75+ZnGZzicY1QltaklnUbHSYML+tvHg=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "plasma-dialer": {
+      "path": "plasma-mobile/plasma-dialer",
+      "rev": "8b29953683a126087739b5d9c1978e59da1ca244",
+      "hash": "sha256-6x5MDZiGRQyk3yXP/GnjtIfQ3sBeQks+8mBInq4JaNM=",
+      "version": "6.8.4-unstable-2026-12-28"
+    },
+    "plasma-disks": {
+      "path": "plasma/plasma-disks",
+      "rev": "1bd9da1494db13eeb40023472f704723f68a7a52",
+      "hash": "sha256-vEtgNStzj1VYPqc91YC3AargPVSo3w66T/UHHrUNtVs=",
+      "version": "6.8.4-unstable-2026-12-30"
+    },
+    "plasma-firewall": {
+      "path": "plasma/plasma-firewall",
+      "rev": "8a596d3b25acbbc0c65100a2758693c2dbf058b0",
+      "hash": "sha256-o4d10yppp1sQGNXqdJjYEN+hNGk4bUCKgZdPeWLSejo=",
+      "version": "6.8.4-unstable-2026-12-30"
+    },
+    "plasma-integration": {
+      "path": "plasma/plasma-integration",
+      "rev": "fa08a9cc6ab5b485577b89812ce13b2091070c32",
+      "hash": "sha256-6fi7F7q7gNviMdHdScCG2D8mF4tmWMEpyBdpwA4+HLc=",
+      "version": "6.8.4-unstable-2026-12-29"
+    },
+    "plasma-keyboard": {
+      "path": "plasma/plasma-keyboard",
+      "rev": "49c7f0bd188068606917bbb1454db8bbf8762fef",
+      "hash": "sha256-w8gcgOIginX+yl8gOBj3934lIccDD2aev8G4tgao5CQ=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "plasma-login-manager": {
+      "path": "plasma/plasma-login-manager",
+      "rev": "4f2f360be8e26b7049921b4423a685a0a3663c7a",
+      "hash": "sha256-/HwKMklYaDU4aqx4Q64IC+4PgXgOIdjrBUbesmT1Usw=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "plasma-mobile": {
+      "path": "plasma/plasma-mobile",
+      "rev": "a1f81661c15a811c4f13f4cf6a7f2efd7270f662",
+      "hash": "sha256-836MxwY7WS9x+Mea04U9iCgUU9hxekE+nziaJQQW7Oo=",
+      "version": "6.8.4-unstable-2026-12-30"
+    },
+    "plasma-nano": {
+      "path": "plasma/plasma-nano",
+      "rev": "9d37d6569c74902c88adefb2a4cb622a3e3974eb",
+      "hash": "sha256-54hSbvhu2gzkAtdOkGU7jKRGyjmyajDoIRTr3XrELio=",
+      "version": "6.8.4-unstable-2026-12-26"
+    },
+    "plasma-nm": {
+      "path": "plasma/plasma-nm",
+      "rev": "2b481176f1a31c9348c23a0d4fee3ea74e135acd",
+      "hash": "sha256-6rIUbYt8Fp9mgpH+YASeuarRA1mqcFxA9xumfFlihBA=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "plasma-pa": {
+      "path": "plasma/plasma-pa",
+      "rev": "bce1e49a8d0f88ede47fe36b21d43a88ec49b596",
+      "hash": "sha256-8rfcYTzDdvIOCb9FOFSPp1lKdCS2iAv7pOr+xUXq7Cg=",
+      "version": "6.8.4-unstable-2026-12-26"
+    },
+    "plasma-sdk": {
+      "path": "plasma/plasma-sdk",
+      "rev": "bb903a49cba9feb3737674f34c85970737b26b9c",
+      "hash": "sha256-Fn+96oTgVkRC+ZqtH8cOFXAD8PlnfF2S006WEN9G8ZQ=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "plasma-setup": {
+      "path": "plasma/plasma-setup",
+      "rev": "fb80e83ea6ffbad5920f39779b4efb4f86b7c8fc",
+      "hash": "sha256-nmXA1stSYpVRV/g6WOhrecN0SGaz3GOzseFlYndMC6s=",
+      "version": "6.8.4-unstable-2026-12-30"
+    },
+    "plasma-studio": {
+      "path": "niccolove/plasma-studio",
+      "rev": "a4f24f4a82624d0402b9dee25b29bbed4a7038d1",
+      "hash": "sha256-xxluMZtcK4Bxali0JdKCvJoPht9gSoyahxAInmN15vE=",
+      "version": "0-unstable-2026-12-29"
+    },
+    "plasma-systemmonitor": {
+      "path": "plasma/plasma-systemmonitor",
+      "rev": "09a09e253446dcb243eb38f9d20df01b21f2c90a",
+      "hash": "sha256-26CqkVGj9JfuD4f2iptecmdWrkrxOx0TlCl1Bl+SbXI=",
+      "version": "6.8.4-unstable-2026-12-30"
+    },
+    "plasma-thunderbolt": {
+      "path": "plasma/plasma-thunderbolt",
+      "rev": "86cb2a434e90df05dcb791d113c743804c8ac0c4",
+      "hash": "sha256-M7nn4anI70ByUUj2cZEXPL8B0Jk4P97ro4s/kYgQIzU=",
+      "version": "6.8.4-unstable-2026-12-18"
+    },
+    "plasma-vault": {
+      "path": "plasma/plasma-vault",
+      "rev": "171fdc36e547e820180fb0e84da8dc72fee73f06",
+      "hash": "sha256-8p6OvCPInqCMUAJ0ac6C7l+ioNuUlts6+tDFxGfRCv4=",
+      "version": "6.8.4-unstable-2026-12-26"
+    },
+    "plasma-wayland-protocols": {
+      "path": "libraries/plasma-wayland-protocols",
+      "rev": "81f22d75443d225e50d797f3888e2a6a3c308331",
+      "hash": "sha256-a553vizIaUR922N3aQcsPiidovJFeXQ4J7+GBTZ59Hs=",
+      "version": "1.23.0-unstable-2026-12-13"
+    },
+    "plasma-welcome": {
+      "path": "plasma/plasma-welcome",
+      "rev": "bbc0cc777190a72578f349766d765a32d6062627",
+      "hash": "sha256-g43qLPWR6eUDrLApiV8U+JnjFxG95ZV002334mlNTKQ=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "plasma-workspace": {
+      "path": "plasma/plasma-workspace",
+      "rev": "e6f49c81d96024d484d7fb2053dd329ef2e4248f",
+      "hash": "sha256-xDaF0+b1JjYzv4C7setjglanyiwkzQ2cyqMeMfL4AKQ=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "plasma-workspace-wallpapers": {
+      "path": "plasma/plasma-workspace-wallpapers",
+      "rev": "238a87eb7f705848aa59e5723158fcd90c5271e6",
+      "hash": "sha256-aogcMdXAsi+qkOr4tIkb8nKJVsEoAh10cT+ubnXgP8w=",
+      "version": "6.8.4-unstable-2026-12-26"
+    },
+    "plasma5support": {
+      "path": "plasma/plasma5support",
+      "rev": "e0dd65b51dcb89cd310d7df9b359104a5a53917d",
+      "hash": "sha256-P27WZNtqP/xv/doTHfhna0sLhp52U3p0nTaeUl2NAGs=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "plymouth-kcm": {
+      "path": "plasma/plymouth-kcm",
+      "rev": "907eb6b83381d4b7706a9ca6131af734d87c13ae",
+      "hash": "sha256-Vv+uFuTn8h7p08kdtiKXNrPM/YbpAPtKZKidCQvr/BY=",
+      "version": "6.8.4-unstable-2026-12-21"
+    },
+    "polkit-kde-agent-1": {
+      "path": "plasma/polkit-kde-agent-1",
+      "rev": "5a11c1d7a4b10c15cc126c2466dd89dc6365262d",
+      "hash": "sha256-NOEveCaS6BtXk9HOJk9RHGKfFnklZw0K9j2w6fOvYS4=",
+      "version": "6.8.4-unstable-2026-12-26"
+    },
+    "powerdevil": {
+      "path": "plasma/powerdevil",
+      "rev": "b0fa2150fda61ecc04df25ca841136173ef25408",
+      "hash": "sha256-qXmsPbse+b3tTD9iVD7zEGwhd/KlzgdykLfLeXG316w=",
+      "version": "6.8.4-unstable-2026-12-31"
+    },
+    "print-manager": {
+      "path": "plasma/print-manager",
+      "rev": "45984befeb7137d4e22ebd8aac4bc9f5f486a32e",
+      "hash": "sha256-Q0Ckr7+6BlRQNEPwpkT0PdtfWnVKbFSwyXirzVKpMWU=",
+      "version": "6.8.4-unstable-2026-12-18"
+    },
+    "prison": {
+      "path": "frameworks/prison",
+      "rev": "0dd7a069af5dbc95e51fa0d3d4e74dc51c1d9d9d",
+      "hash": "sha256-a0/6e6bXIzDGJyJu83eR/lpJgEtK7el9kRrvl/xoRHI=",
+      "version": "6.33.0-unstable-2026-12-25"
+    },
+    "pulseaudio-qt": {
+      "path": "libraries/pulseaudio-qt",
+      "rev": "e31779d99a9904842a466e60a3a6c5d0685d2e61",
+      "hash": "sha256-b/CQg0d5cuSVQoJghQzML3kPynI6Y3ASH0Hnt74X+pE=",
+      "version": "1.9.0-unstable-2026-12-13"
+    },
+    "purpose": {
+      "path": "frameworks/purpose",
+      "rev": "3bb489ce63508cbb9629c79c4647dc0c0ec20287",
+      "hash": "sha256-ausVkuYNgRB3bwvdy93RCZg1OtdZKWytmZ5q4EW1qmg=",
+      "version": "6.33.0-unstable-2026-12-25"
+    },
+    "qqc2-breeze-style": {
+      "path": "plasma/qqc2-breeze-style",
+      "rev": "6a3b0a9ce4ddcd339c473efc30343da7d03c2d53",
+      "hash": "sha256-K6kYmbh9eTNp7nBXpva5GpvswLVMeOysaB8jfFLC8N4=",
+      "version": "6.8.4-unstable-2026-12-17"
+    },
+    "qqc2-desktop-style": {
+      "path": "frameworks/qqc2-desktop-style",
+      "rev": "7d9373ce9540eb545cfbc7bcd6df62cb2d5fc6bb",
+      "hash": "sha256-zFnw3oudX9rvbzllWTzUVF29HHbQhy8Q6UW5z7SoNNQ=",
+      "version": "6.33.0-unstable-2026-12-29"
+    },
+    "sddm-kcm": {
+      "path": "plasma/sddm-kcm",
+      "rev": "2ca97068a199f25549c43e2a1cd45303d977f10a",
+      "hash": "sha256-hMjD4KTmv2wJovI6rmi2cZgvY+msKvjymbOKEkT2kd4=",
+      "version": "6.8.4-unstable-2026-12-26"
+    },
+    "solid": {
+      "path": "frameworks/solid",
+      "rev": "ff9be7e136b66638a44df64603b79e5f201f5eff",
+      "hash": "sha256-BpluNBDVD7Lp9ZpQyRGQIkzYiZwsEMQWWMwsItz3jD8=",
+      "version": "6.33.0-unstable-2026-12-30"
+    },
+    "sonnet": {
+      "path": "frameworks/sonnet",
+      "rev": "fc45a7f357b8f06f658c68213b2366b0b1cf313f",
+      "hash": "sha256-vG4xweZ2WhSMfQBkW4YWGqhWWmpm1BqEwmcvQmWD24E=",
+      "version": "6.33.0-unstable-2026-12-31"
+    },
+    "spacebar": {
+      "path": "plasma-mobile/spacebar",
+      "rev": "162d00fea67e87d4a02d15d08535fb7120285047",
+      "hash": "sha256-S8sKiJX+rWe7+qg7lrg3I/82VfWTxegtc4BrT6GGLFc=",
+      "version": "6.8.4-unstable-2026-12-23"
+    },
+    "spectacle": {
+      "path": "plasma/spectacle",
+      "rev": "017c1cb4829fbeb9d089e630bd136187cc67a169",
+      "hash": "sha256-hXdTRrWj0FtNKqqepqKR7Bxu6Cjh5PQgkA3+EmD0l58=",
+      "version": "6.8.4-unstable-2026-12-28"
+    },
+    "syndication": {
+      "path": "frameworks/syndication",
+      "rev": "61212972bbdd63f925b153605a3cd24fc08171a0",
+      "hash": "sha256-Mejg5ZJoH1ccOIjg8H/z8Hp4Y4IcBGnGo8h2dI6lggo=",
+      "version": "6.33.0-unstable-2026-12-18"
+    },
+    "syntax-highlighting": {
+      "path": "frameworks/syntax-highlighting",
+      "rev": "b8b66a25780ae3eb449fc5bd9bde5901255182f3",
+      "hash": "sha256-GsA9NAe5xTdWmA4UKb7lcDd8TgyYDvpWWASwy5GhVWU=",
+      "version": "6.33.0-unstable-2026-12-31"
+    },
+    "systemsettings": {
+      "path": "plasma/systemsettings",
+      "rev": "19c5db18b336231bf5fe402e8577bf758d969151",
+      "hash": "sha256-1vFL45uqIOCjJRXcwqeaeyCwsXxabdRzrYkQtiDu544=",
+      "version": "6.8.4-unstable-2026-12-30"
+    },
+    "threadweaver": {
+      "path": "frameworks/threadweaver",
+      "rev": "6f726ca0d832ee5052305b237ee86bd3fedf64e3",
+      "hash": "sha256-Ooq5rcyLxeiT6nwGbPzcOvPVLG6zLaBSdwsaZDIi+bE=",
+      "version": "6.33.0-unstable-2026-12-15"
+    },
+    "union": {
+      "path": "plasma/union",
+      "rev": "544afdf897611d52b3502a3383c6dd0c02c43b2d",
+      "hash": "sha256-h8uQuklfZueT+HrrovcXPYt9vdqHhfZwsRnUeMZaRBw=",
+      "version": "6.8.4-unstable-2026-12-23"
+    },
+    "xdg-desktop-portal-kde": {
+      "path": "plasma/xdg-desktop-portal-kde",
+      "rev": "416905da163473390e7eb1f2eff3bac8da0eff6b",
+      "hash": "sha256-+FhNIxmWhucZDH6G/4lm9gdH5Hh8F4o8Ck54tTzltY0=",
+      "version": "6.8.4-unstable-2026-12-31"
+    }
+  },
+  "qt": [
+    "qtbase",
+    "qtdeclarative"
+  ],
+  "tokamak": {
+    "tokamak-office": {
+      "rev": "ab73ff605e904f62f5acc1bdd3f377ca8a470b8f",
+      "hash": "sha256-8+sAs1O5VQMPlDi1cGP9WwfE8nCW+tbyGo/KpJsRsCA=",
+      "version": "0-unstable-2026-12-31"
+    },
+    "tokamak-theme": {
+      "rev": "b16d4b5d51da1c9e79c144caa1647ba070c762ec",
+      "hash": "sha256-ngJHwvqVwu8K8shfGyhwlANVmK1j3JBMfYo1XQdJ+4U=",
+      "version": "0-unstable-2026-12-31"
+    },
+    "tokamak-system": {
+      "rev": "e9d98b4fe0ff3bb573160331d52241158637cf37",
+      "hash": "sha256-Hh3tfppqKBPgPTLGJEfKuCrxkGccAweWxuj6BLQazHo=",
+      "version": "0-unstable-2026-12-31"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+patches/*.patch -text -diff linguist-vendored
+pins.json linguist-generated

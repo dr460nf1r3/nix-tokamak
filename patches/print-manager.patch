@@ -1,0 +1,658 @@
+diff --git a/src/configure-printer/PrinterOptions.ui b/src/configure-printer/PrinterOptions.ui
+index fa365b59695bc4c1aa3b013d2adbdf1cd7422d8a..edc92b857ed16efcd789a22471a8384ceccc42ed 100644
+--- a/src/configure-printer/PrinterOptions.ui
++++ b/src/configure-printer/PrinterOptions.ui
+@@ -15,17 +15,24 @@
+     <number>0</number>
+    </property>
+    <item row="0" column="0">
+-    <widget class="QPushButton" name="autoConfigurePB">
+-     <property name="sizePolicy">
+-      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+-       <horstretch>0</horstretch>
+-       <verstretch>0</verstretch>
+-      </sizepolicy>
++    <layout class="QHBoxLayout" name="autoConfigureLayout">
++     <property name="leftMargin">
++      <number>12</number>
+      </property>
+-     <property name="text">
+-      <string>Query Printer for Default Options</string>
+-     </property>
+-    </widget>
++     <item alignment="Qt::AlignLeft">
++      <widget class="QPushButton" name="autoConfigurePB">
++       <property name="sizePolicy">
++        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
++         <horstretch>0</horstretch>
++         <verstretch>0</verstretch>
++        </sizepolicy>
++       </property>
++       <property name="text">
++        <string>Query Printer for Default Options</string>
++       </property>
++      </widget>
++     </item>
++    </layout>
+    </item>
+    <item row="1" column="0">
+     <widget class="QScrollArea" name="scrollArea">
+diff --git a/src/kcm/printermanager.cpp b/src/kcm/printermanager.cpp
+index 8df6126f89a7fc1b6474207753cfe85582e05e83..86d7335b5ad95da2ed37a9855f8d4e6999ab651f 100644
+--- a/src/kcm/printermanager.cpp
++++ b/src/kcm/printermanager.cpp
+@@ -196,6 +196,8 @@ void PrinterManager::clearRemotePrinters()
+ void PrinterManager::clearRecommendedDrivers()
+ {
+     m_recommendedDrivers.clear();
++    // An answer still on its way is about another device
++    delete m_driversRequest;
+ }
+ 
+ bool PrinterManager::isSCPAvailable()
+@@ -318,7 +320,7 @@ void PrinterManager::getRecommendedDrivers(const QString &deviceId, const QStrin
+ {
+     qCDebug(PMKCM) << "getRecommendedDrivers for:" << makeAndModel << deviceUri << deviceId;
+ 
+-    m_recommendedDrivers.clear();
++    clearRecommendedDrivers();
+     // Add entry for the ipp everywhere driver
+     if (isIPPCapable(deviceUri)) {
+         m_recommendedDrivers.append(QVariantMap({{u"favorite"_s, true},
+@@ -334,9 +336,9 @@ void PrinterManager::getRecommendedDrivers(const QString &deviceId, const QStrin
+                                                u"GetBestDrivers"_s);
+     call.setArguments({deviceId, makeAndModel, deviceUri});
+     const auto pending = QDBusConnection::sessionBus().asyncCall(call);
+-    const auto watcher = new QDBusPendingCallWatcher(pending, this);
++    m_driversRequest = new QDBusPendingCallWatcher(pending, this);
+ 
+-    QObject::connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *w) {
++    QObject::connect(m_driversRequest, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *w) {
+         QDBusPendingReply<DriverMatchList> reply(*w);
+         if (reply.isError()) {
+             qCWarning(PMKCM) << "Failed to get best drivers" << reply.error().message();
+@@ -432,8 +434,9 @@ void PrinterManager::saveServerSettings(const QVariantMap &settings)
+         if (req->error() == IPP_AUTHENTICATION_CANCELED) {
+             // If the user has cancelled auth
+             Q_EMIT requestError(i18nc("@info", "Server Settings Not Saved: (%1): %2", req->serverError(), req->errorMsg()));
+-        } else if (req->error() == IPP_SERVICE_UNAVAILABLE || req->error() == IPP_INTERNAL_ERROR) {
+-            // this is the expected "error" after settings have changed as the server is restarting
++        } else if (!req->hasError() || req->error() == IPP_SERVICE_UNAVAILABLE || req->error() == IPP_INTERNAL_ERROR) {
++            // these are the expected "errors" after settings have changed as the server is restarting,
++            // there is none when the server answers before it stops
+             m_serverSettings = settings;
+             Q_EMIT serverSettingsChanged();
+             qCDebug(PMKCM) << "CUPS SETTINGS SAVED!" << settings;
+diff --git a/src/kcm/printermanager.h b/src/kcm/printermanager.h
+index ff56fd4b561476abbc3155399f8afaff79377a93..0dc29820ca42e92d695163788900c06919647970 100644
+--- a/src/kcm/printermanager.h
++++ b/src/kcm/printermanager.h
+@@ -9,7 +9,9 @@
+ #define PRINTERMANAGER_H
+ 
+ #include <KQuickConfigModule>
++#include <QDBusPendingCallWatcher>
+ #include <QObject>
++#include <QPointer>
+ 
+ struct DriverMatch {
+     QString ppd;
+@@ -82,6 +84,7 @@ private:
+     bool m_serverSettingsLoaded = false;
+     QVariantList m_remotePrinters;
+     QVariantList m_recommendedDrivers;
++    QPointer<QDBusPendingCallWatcher> m_driversRequest;
+     void processCmdLine(const QVariantList &args);
+ };
+ 
+diff --git a/src/kcm/ui/ConfigValues.qml b/src/kcm/ui/ConfigValues.qml
+index f9b64f29ca07b99afcb89348751b7c26292bd911..58307ced4fd218cbee5d14411d5715420b5d6c62 100644
+--- a/src/kcm/ui/ConfigValues.qml
++++ b/src/kcm/ui/ConfigValues.qml
+@@ -29,6 +29,7 @@ QtObject {
+     function init(map = {}) {
+         __initial = map
+         pending = Object.assign({}, __initial)
++        hasPending = false
+     }
+ 
+     function clear() {
+diff --git a/src/kcm/ui/FindPrinter.qml b/src/kcm/ui/FindPrinter.qml
+index e44e4f814a33ef220894520e7f7af4cd9c6dcb82..3b70cd00791a5f9d382cf8aaca1ca9659bf89f8a 100644
+--- a/src/kcm/ui/FindPrinter.qml
++++ b/src/kcm/ui/FindPrinter.qml
+@@ -310,6 +310,8 @@ KCM.AbstractKCM {
+                         ListView.view.currentIndex = index
+                         compLoader.selector = ""
+                         compLoader.info = ""
++                        kcm.clearRemotePrinters()
++                        kcm.clearRecommendedDrivers()
+                         settings.clear()
+ 
+                         if (deviceUri && deviceUri.length > 0) {
+diff --git a/src/kcm/ui/Global.qml b/src/kcm/ui/Global.qml
+index 7d96dc52bd701429922cc5e382c9e90879224bc3..b59d962cde2c35e4a7b9a9e445c3ec7be5516dc8 100644
+--- a/src/kcm/ui/Global.qml
++++ b/src/kcm/ui/Global.qml
+@@ -68,6 +68,9 @@ Kirigami.Dialog {
+         function onRequestError(errorMessage) {
+             error.text = errorMessage
+             error.visible = true
++            // To try again
++            root.saving = false
++            layout.enabled = kcm.serverSettingsLoaded
+         }
+ 
+         function onServerSettingsChanged() {
+diff --git a/src/kcm/ui/MakeModel.qml b/src/kcm/ui/MakeModel.qml
+index 35ccb88cb9f8713c85832323a1929553061cf75a..9b34fa9be7e7cf12dc5deecff466128938a38cb1 100644
+--- a/src/kcm/ui/MakeModel.qml
++++ b/src/kcm/ui/MakeModel.qml
+@@ -74,7 +74,7 @@ Kirigami.Dialog {
+             // Make/model list selections
+             // Default to first in the list if there is no make
+             if (ppdData.make === undefined) {
+-                ppdData.make = model.data(model.index(0,0), Qt.DisplayRole).toString()
++                ppdData.make = model.data(model.index(0,0), Qt.DisplayRole)?.toString() ?? ""
+                 makesList.currentIndex = 0
+             } else {
+                 makesList.currentIndex = getMakeIndex(ppdData.make)
+@@ -108,7 +108,7 @@ Kirigami.Dialog {
+                 ppdData.pcfile = ""
+                 makesList.currentIndex = 0
+                 makesList.positionViewAtBeginning()
+-                ppdData.make = model.data(model.index(0,0), Qt.DisplayRole).toString()
++                ppdData.make = model.data(model.index(0,0), Qt.DisplayRole)?.toString() ?? ""
+                 if (ppdData.make.length > 0) {
+                     printerModels.invalidateFilter()
+                     setCurrentMakeModel()
+@@ -224,6 +224,8 @@ Kirigami.Dialog {
+         RowLayout {
+             spacing: Kirigami.Units.smallSpacing
+             Layout.margins: Kirigami.Units.smallSpacing
++            Layout.leftMargin: Kirigami.Units.largeSpacing
++            Layout.rightMargin: Kirigami.Units.largeSpacing
+ 
+             QQC2.RadioButton {
+                 id: rbMake
+@@ -250,6 +252,8 @@ Kirigami.Dialog {
+         RowLayout {
+             spacing: Kirigami.Units.smallSpacing
+             Layout.margins: Kirigami.Units.smallSpacing
++            Layout.leftMargin: Kirigami.Units.largeSpacing
++            Layout.rightMargin: Kirigami.Units.largeSpacing
+             enabled: rbMake.checked
+ 
+             QQC2.ScrollView {
+@@ -297,8 +301,7 @@ Kirigami.Dialog {
+                     QQC2.BusyIndicator {
+                         running: root.loading
+                         visible: root.loading
+-                        anchors.left: parent.left
+-                        anchors.verticalCenter: parent.verticalCenter
++                        anchors.centerIn: parent
+                         implicitWidth: Kirigami.Units.gridUnit * 6
+                         implicitHeight: Kirigami.Units.gridUnit * 6
+                     }
+@@ -330,6 +333,8 @@ Kirigami.Dialog {
+         RowLayout {
+             spacing: Kirigami.Units.smallSpacing
+             Layout.margins: Kirigami.Units.smallSpacing
++            Layout.leftMargin: Kirigami.Units.largeSpacing
++            Layout.rightMargin: Kirigami.Units.largeSpacing
+ 
+             QQC2.RadioButton {
+                 id: rbFile
+@@ -363,7 +368,7 @@ Kirigami.Dialog {
+                 acceptLabel: i18n("Select")
+                 nameFilters: [i18n("PostScript Printer Description Files (*.ppd)")]
+ 
+-                onAccepted: customFilename.text = String(currentFile).replace("file://", "")
++                onAccepted: customFilename.text = decodeURIComponent(String(currentFile).replace("file://", ""))
+             }
+         }
+     }
+diff --git a/src/kcm/ui/components/AddressExamples.qml b/src/kcm/ui/components/AddressExamples.qml
+index 0ff45e6482ac0a1c55e54798511a4008e8808169..19dd323f9124f300aa7fa86d5aa40610f8f79328 100644
+--- a/src/kcm/ui/components/AddressExamples.qml
++++ b/src/kcm/ui/components/AddressExamples.qml
+@@ -29,7 +29,7 @@ QQC2.ScrollView {
+ 
+         delegate: QQC2.ItemDelegate {
+             implicitWidth: ListView.view.width
+-            text: modelData
++            text: modelData.replace(/&/g, "&&")
+ 
+             required property var modelData
+ 
+diff --git a/src/kcm/ui/components/BaseDevice.qml b/src/kcm/ui/components/BaseDevice.qml
+index ab5f90313dcf6f61faed7767e7b8c5961e1bbf11..6d81bf89de96dc99d9a78f9d14a193ae564c2408 100644
+--- a/src/kcm/ui/components/BaseDevice.qml
++++ b/src/kcm/ui/components/BaseDevice.qml
+@@ -32,6 +32,9 @@ ColumnLayout {
+     property alias helpText: helpLabel.text
+ 
+     property alias uriText: connSearch.text
++    readonly property alias uriLabelWidth: uriLabel.implicitWidth
++    // Lets descendents line up their labels with the one of the uri
++    property real labelWidth: 0
+     property alias showUri: uriLayout.visible
+     property alias showUriSearch: searchButton.visible
+ 
+@@ -44,11 +47,6 @@ ColumnLayout {
+     signal addressExampleSelected(string address)
+     signal uriSearch(string uri)
+ 
+-    Component.onDestruction: {
+-        kcm.clearRecommendedDrivers()
+-        kcm.clearRemotePrinters()
+-    }
+-
+     function setError(msg: string) {
+         errorMsg.text = msg
+         errorMsg.visible = true
+@@ -113,7 +111,9 @@ ColumnLayout {
+         spacing: Kirigami.Units.smallSpacing
+ 
+         QQC2.Label {
++            id: uriLabel
+             text: i18nc("@label:textbox", "Address:")
++            Layout.minimumWidth: root.labelWidth
+         }
+ 
+         Kirigami.SearchField {
+diff --git a/src/kcm/ui/components/Lpd.qml b/src/kcm/ui/components/Lpd.qml
+index d4bb32d96bb9e9320bc8c2ed8357fcb9f59a8014..eb9ac2f073e20991bc297421c619349389a73075 100644
+--- a/src/kcm/ui/components/Lpd.qml
++++ b/src/kcm/ui/components/Lpd.qml
+@@ -60,7 +60,13 @@ BaseDevice {
+             spacing: Kirigami.Units.smallSpacing
+ 
+             QQC2.Label {
++                id: queueLabel
+                 text: i18nc("@label:textbox", "Queue:")
++                Layout.minimumWidth: lpdDevice.uriLabelWidth
++
++                Binding {
++                    lpdDevice.labelWidth: queueLabel.implicitWidth
++                }
+             }
+ 
+             QQC2.TextField {
+diff --git a/src/kcm/ui/main.qml b/src/kcm/ui/main.qml
+index 9cb372876695c51c3cd6ce65883cbeb945f2fd80..f861dbc6f684e7a4c730cb77b29ab012ff1c3e06 100644
+--- a/src/kcm/ui/main.qml
++++ b/src/kcm/ui/main.qml
+@@ -322,7 +322,7 @@ KCM.ScrollViewKCM {
+         // the section header
+         section {
+             property: "isClass"
+-            delegate: !pmModel.hasOnlyPrinters ? sectionComp : undefined
++            delegate: !pmModel.hasOnlyPrinters ? sectionComp : null
+         }
+ 
+         model: KItemModels.KSortFilterProxyModel {
+diff --git a/src/kded/CupsWatcher.cpp b/src/kded/CupsWatcher.cpp
+index bdc2e7062b76b6abf7d0eb8548d67dee2f88dc81..60e666178538ebe3a058dca4faca45b61be47b1e 100644
+--- a/src/kded/CupsWatcher.cpp
++++ b/src/kded/CupsWatcher.cpp
+@@ -10,6 +10,9 @@
+ #include <KLocalizedString>
+ #include <KNotification>
+ 
++#include <QDBusConnection>
++#include <QDBusServiceWatcher>
++
+ #include <CommandHelpers.h>
+ #include <KCupsRequest.h>
+ #include <ProcessRunner.h>
+@@ -44,6 +47,13 @@ CupsWatcher::CupsWatcher(QObject *parent)
+                 const auto cnt = m_notifiedJobIds.removeAll(jobId);
+                 qCDebug(PMKDED) << "jobCompleted:" << jobStateReasons << jobId << "Removed from notify list:" << cnt;
+             });
++
++    // Notifications are not closed when the notification server goes away, e.g. when Plasma restarts
++    auto watcher =
++        new QDBusServiceWatcher(u"org.freedesktop.Notifications"_s, QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForUnregistration, this);
++    connect(watcher, &QDBusServiceWatcher::serviceUnregistered, this, [this]() {
++        m_openNotifications.clear();
++    });
+ }
+ 
+ void CupsWatcher::notifyPrinterStatus(const KCupsPrinter &printer, const QString reason)
+@@ -91,9 +101,9 @@ void CupsWatcher::checkMarkerLevels(const KCupsPrinter &printer)
+             ProcessRunner::kcmConfigurePrinter(pn, notify->xdgActivationToken().toUtf8());
+         });
+ 
+-        notify->sendEvent();
+         // Log this printer has an open notification
+         m_openNotifications << printer.name();
++        notify->sendEvent();
+     }
+ }
+ 
+diff --git a/src/libkcups/JobModel.cpp b/src/libkcups/JobModel.cpp
+index f0d5fdfd338866b5bb2c9936d73b97f2f7e8b504..4485012a2e052fbabfff344f52a5b27a0f117810 100644
+--- a/src/libkcups/JobModel.cpp
++++ b/src/libkcups/JobModel.cpp
+@@ -287,6 +287,10 @@ KCupsRequest *JobModel::setupRequest(void (JobModel::*finished)(KCupsRequest *))
+     connect(request, &KCupsRequest::finished, this, [this, finished](KCupsRequest *r) {
+         if (r->hasError()) {
+             Q_EMIT error(r->error(), r->serverError(), r->errorMsg());
++            // A job action can fail because our list is out of date (e.g. the job already finished)
++            if (r != m_jobRequest) {
++                getJobs();
++            }
+         } else {
+             if (finished) {
+                 (this->*finished)(r);
+diff --git a/src/plasmoid/FullRepresentation.qml b/src/plasmoid/FullRepresentation.qml
+index c42d65c8f03b300cce324dc76a881f59a408752c..3265979215c52255b5b6a55361cf1b88aba8eb32 100644
+--- a/src/plasmoid/FullRepresentation.qml
++++ b/src/plasmoid/FullRepresentation.qml
+@@ -9,9 +9,10 @@
+ pragma ComponentBehavior: Bound
+ 
+ import QtQuick
++import QtQuick.Layouts
++import org.kde.plasma.core as PlasmaCore
+ import org.kde.plasma.extras as PlasmaExtras
+-import org.kde.plasma.components as PlasmaComponents3
+-import org.kde.kirigami as Kirigami
++import org.kde.plasma.plasmoid
+ import org.kde.kitemmodels as KItemModels
+ import org.kde.plasma.printmanager as PrintManager
+ 
+@@ -22,68 +23,61 @@ PlasmaExtras.Representation {
+     required property PrintManager.PrinterModel printersModel
+     required property string printersModelError
+ 
++    readonly property bool onDesktop: Plasmoid.formFactor === PlasmaCore.Types.Planar
++    readonly property alias count: printerList.count
++
+     collapseMarginsHint: true
+ 
+-    header: PlasmaExtras.PlasmoidHeading {
+-        PlasmaExtras.SearchField {
+-            anchors.fill: parent
++    header: PlasmaExtras.BasicPlasmoidHeading {
++        id: heading
++        titleVisible: fullRep.onDesktop
++        // The field is as far from this side as from the others
++        Binding on leftPadding {
++            when: !heading.titleVisible
++            value: heading.rightPadding
++        }
++        permanentControls: PlasmaExtras.SearchField {
++            Layout.fillWidth: true
++            visible: !fullRep.onDesktop
+             onTextChanged: printersFilterModel.filterString = text.toLowerCase()
+         }
+     }
+ 
+-    PlasmaComponents3.ScrollView {
+-        anchors.fill: parent
+-        contentWidth: availableWidth - printerList.leftMargin - printerList.rightMargin
+-        PlasmaComponents3.ScrollBar.horizontal.policy: PlasmaComponents3.ScrollBar.AlwaysOff
++    contentItem: PlasmaExtras.ExpandableListView {
++        id: printerList
++        focus: true
++        margins: fullRep.listMargins
+ 
+-        contentItem: ListView {
+-            id: printerList
+-            focus: true
+-            currentIndex: -1
+-
+-            section {
+-                property: fullRep.printersModel.hasOnlyPrinters ? "" : "isClass"
+-                delegate: Kirigami.ListSectionHeader {
+-                    width: ListView.view.width
+-                    required property bool section
+-                    text: !section ? i18n("Printers") : i18n("Printer Groups")
+-                }
++        view.section {
++            property: fullRep.printersModel.hasOnlyPrinters ? "" : "isClass"
++            delegate: PlasmaExtras.ListSectionHeader {
++                required property bool section
++                width: printerList.contentWidth
++                text: !section ? i18n("Printers") : i18n("Printer Groups")
+             }
+-            
+-            model: KItemModels.KSortFilterProxyModel {
+-                id: printersFilterModel
+-                sourceModel: fullRep.printersModel
+-                sortRoleName: "isClass"
+-                
+-                filterRowCallback: (source_row, source_parent) => {
+-                    return sourceModel.data(sourceModel.index(source_row, 0, source_parent), PrintManager.PrinterModel.DestDescription).toLowerCase().includes(filterString)
+-                }
++        }
+ 
++        model: KItemModels.KSortFilterProxyModel {
++            id: printersFilterModel
++            sourceModel: fullRep.printersModel
++            sortRoleName: "isClass"
++
++            filterRowCallback: (source_row, source_parent) => {
++                return sourceModel.data(sourceModel.index(source_row, 0, source_parent), PrintManager.PrinterModel.DestDescription).toLowerCase().includes(filterString)
+             }
++        }
+ 
+-            topMargin: Kirigami.Units.smallSpacing * 2
+-            bottomMargin: Kirigami.Units.smallSpacing * 2
+-            leftMargin: Kirigami.Units.smallSpacing * 2
+-            rightMargin: Kirigami.Units.smallSpacing * 2
+-            spacing: Kirigami.Units.smallSpacing
++        delegate: PrinterDelegate {
++            compact: fullRep.onDesktop
++            printerJobsModel: fullRep.printerJobsModel
++            printersModel: fullRep.printersModel
++        }
+ 
+-            highlight: PlasmaExtras.Highlight {}
+-            highlightMoveDuration: Kirigami.Units.shortDuration
+-            highlightResizeDuration: Kirigami.Units.shortDuration
+-            delegate: PrinterDelegate {
+-                printerJobsModel: fullRep.printerJobsModel
+-                printersModel: fullRep.printersModel
+-            }
++        placeholder: PlasmaExtras.PlaceholderMessage {
++            readonly property bool noPrinters: fullRep.serverUnavailable || printersFilterModel.filterString.length === 0
+ 
+-            Loader {
+-                anchors.centerIn: parent
+-                width: parent.width - (Kirigami.Units.largeSpacing * 4)
+-                active: printersFilterModel.count === 0 || fullRep.serverUnavailable
+-                sourceComponent: PlasmaExtras.PlaceholderMessage {
+-                    text: fullRep.serverUnavailable ? fullRep.printersModelError || i18n("No printers have been configured or discovered") : i18n("No matches")
+-                    iconName: fullRep.serverUnavailable ? "dialog-error" : "edit-none"
+-                }
+-            }
++            text: noPrinters ? fullRep.printersModelError || i18n("No printers have been configured or discovered") : i18n("No matches")
++            iconName: fullRep.serverUnavailable ? "dialog-error" : noPrinters ? Plasmoid.icon : "edit-none"
+         }
+     }
+ }
+diff --git a/src/plasmoid/PrinterDelegate.qml b/src/plasmoid/PrinterDelegate.qml
+index 11fc475fe97126dc6cfb5b2f57c413038913e4e0..df045c9b15e823f62b3051218bf63142cf6f612c 100644
+--- a/src/plasmoid/PrinterDelegate.qml
++++ b/src/plasmoid/PrinterDelegate.qml
+@@ -34,12 +34,15 @@ PlasmaExtras.ExpandableListItem {
+     readonly property bool isPaused: delegate.printerState === 5
+ 
+     icon: delegate.iconName
+-    iconEmblem: isPaused ? "emblem-pause" : ""
++    // Only if they are not already in view
++    value: jobsFilterModel.activeCount > 0 && !expanded
++        ? i18ncp("Number of active print jobs", "%1 job", "%1 jobs", jobsFilterModel.activeCount) : ""
+     title: delegate.info + (delegate.location && printersModel.showLocations
+             ? " (%1)".arg(delegate.location)
+             : "")
+     subtitle: delegate.stateMessage
+-    subtitleCanWrap: true
++    subtitleColor: isPaused ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.textColor
++    subtitleCanWrap: !compact
+     subtitleMaximumLineCount: 3
+     showDefaultActionButtonWhenBusy: true
+     isBusy: delegate.printerState === 4
+@@ -59,18 +62,6 @@ PlasmaExtras.ExpandableListItem {
+         }
+     }
+ 
+-    Loader {
+-        anchors.top: delegate.top
+-        anchors.left: delegate.left
+-
+-        active: jobsFilterModel.activeCount > 0
+-
+-        sourceComponent: Kirigami.Badge {
+-            padding: 1
+-            text: i18nc("Number of active print jobs", "%1", jobsFilterModel.activeCount)
+-        }
+-    }
+-
+     contextualActions: [
+         Kirigami.Action {
+             icon.name: "configure"
+@@ -111,21 +102,16 @@ PlasmaExtras.ExpandableListItem {
+     Component {
+         id: jobListComponent
+ 
+-        ColumnLayout {
+-            spacing: 0
+-
+-            ColumnLayout {
+-                Layout.fillWidth: true
+-                Layout.leftMargin: Kirigami.Units.gridUnit
+-                Layout.rightMargin: Kirigami.Units.gridUnit
+-                spacing: 0
++        PlasmaComponents3.Frame {
++            contentItem: ColumnLayout {
++                spacing: Kirigami.Units.smallSpacing
+ 
+                 Repeater {
+                     id: jobRepeater
+ 
+                     model: jobsLimiterModel
+ 
+-                    RowLayout {
++                    PlasmaExtras.ItemContents {
+                         id: jobDelegate
+ 
+                         required property string jobId
+@@ -136,22 +122,8 @@ PlasmaExtras.ExpandableListItem {
+ 
+                         required property bool jobCancelEnabled
+ 
+-                        spacing: Kirigami.Units.smallSpacing
+-
+-                        Kirigami.Icon {
+-                            id: jobIcon
+-                            Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
+-                            Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
+-                            source: jobDelegate.jobIconName
+-                        }
+-
+-                        PlasmaComponents3.Label {
+-                            id: jobNameLabel
+-                            Layout.fillWidth: true
+-                            text: jobDelegate.jobName
+-                            textFormat: Text.PlainText
+-                            elide: Text.ElideRight
+-                        }
++                        icon: jobIconName
++                        title: jobName
+ 
+                         PlasmaComponents3.ToolButton {
+                             text: i18nc("@action:button", "Cancel")
+@@ -165,31 +137,13 @@ PlasmaExtras.ExpandableListItem {
+                         }
+                     }
+                 }
+-            }
+ 
+-            RowLayout {
+-                id: moreJobsRow
++                PlasmaExtras.ItemContents {
++                    readonly property int count: jobsFilterModel.count - jobRepeater.count
+ 
+-                readonly property int count: jobsFilterModel.count - jobRepeater.count
+-
+-                Layout.fillWidth: true
+-                Layout.leftMargin: Kirigami.Units.gridUnit
+-                Layout.rightMargin: Kirigami.Units.gridUnit
+-                Layout.minimumHeight: Kirigami.Units.gridUnit
+-
+-                spacing: Kirigami.Units.smallSpacing
+-                visible: count > 0
+-
+-                Kirigami.Icon {
+-                    Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
+-                    Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
+-                    source: "view-more-symbolic"
+-                }
+-
+-                PlasmaComponents3.Label {
+-                    Layout.fillWidth: true
+-                    elide: Text.ElideRight
+-                    text: i18ncp("Number of additional print jobs", "%1 more job", "%1 more jobs", moreJobsRow.count)
++                    visible: count > 0
++                    icon: "view-more-symbolic"
++                    title: i18ncp("Number of additional print jobs", "%1 more job", "%1 more jobs", count)
+                 }
+             }
+         }
+diff --git a/src/plasmoid/main.qml b/src/plasmoid/main.qml
+index 83ca44fa110aad92e54496ffb470feec8cc13a39..94f9fdbecbf8850db014bf53bbb3b6340440988a 100644
+--- a/src/plasmoid/main.qml
++++ b/src/plasmoid/main.qml
+@@ -91,9 +91,12 @@ PlasmoidItem {
+ 
+     fullRepresentation: FullRepresentation {
+         focus: true
+-        // as a desktop widget, we need to start with a reasonable size
+-        Layout.preferredWidth: root.inPanel ? -1 : Kirigami.Units.gridUnit * 24
+-        Layout.preferredHeight: root.inPanel ? -1 : Kirigami.Units.gridUnit * 24
++        Layout.minimumWidth: Kirigami.Units.gridUnit * (onDesktop ? 13 : 18)
++        Layout.preferredWidth: Kirigami.Units.gridUnit * (onDesktop ? 14 : 19)
++        Layout.maximumWidth: Kirigami.Units.gridUnit * 80
++        Layout.minimumHeight: Kirigami.Units.gridUnit * 4
++        Layout.preferredHeight: implicitHeight
++        Layout.maximumHeight: Kirigami.Units.gridUnit * 40
+         printerJobsModel: jobsModel
+         serverUnavailable: root.serverUnavailable
+         printersModel: printersModelId
+@@ -101,7 +104,7 @@ PlasmoidItem {
+     }
+ 
+     switchWidth: Kirigami.Units.gridUnit * 10
+-    switchHeight: Kirigami.Units.gridUnit * 10
++    switchHeight: Kirigami.Units.gridUnit * 5
+ 
+     Plasmoid.status: {
+         if (activeJobsFilterModel.activeCount > 0) {
+diff --git a/src/print-queue/qml/Main.qml b/src/print-queue/qml/Main.qml
+index f08d8748825482090443ec42073a4013467f4d5f..de13b449a957ee98052a0c6b0ab0402b5475b069 100644
+--- a/src/print-queue/qml/Main.qml
++++ b/src/print-queue/qml/Main.qml
+@@ -90,6 +90,10 @@ Kirigami.ApplicationWindow {
+                 // Force a reload in case CUPS services are unavailable
+                 console.warn(err, title, msg)
+                 printersModel.update()
++                // 0x0502 is IPP service-unavailable, already shown by NotAvailablePage
++                if (err !== 0x0502) {
++                    root.showPassiveNotification(msg || title)
++                }
+             }
+         }
+     }
+@@ -103,7 +107,7 @@ Kirigami.ApplicationWindow {
+ 
+         edge: Application.layoutDirection === Qt.RightToLeft ? Qt.RightEdge : Qt.LeftEdge
+         modal: printers.count === 1
+-        width: Math.round(root.width * .25)
++        width: Math.max(Kirigami.Units.gridUnit * 11, Math.round(root.width * .25))
+ 
+         header: QQC2.ToolBar {
+             contentItem: RowLayout {
