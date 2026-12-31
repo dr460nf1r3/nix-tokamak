@@ -5,29 +5,16 @@ let
   pins = lib.importJSON ./pins.json;
 
   # GNU patch rejects the binary hunks in some of the patches.
+  # A separate derivation would put a full copy of every source into the binary cache.
   # builtins.path keeps other changes to this repo from rebuilding everything.
-  patched =
-    pname: src:
+  applyPatch =
+    pname:
     let
       file = ./patches + "/${pname}.patch";
-
-      patch = builtins.path { path = file; };
     in
-    if builtins.pathExists file then
-      final.stdenvNoCC.mkDerivation {
-        name = "${pname}-tokamak-source";
-        inherit src;
-        nativeBuildInputs = [ final.buildPackages.gitMinimal ];
-        dontConfigure = true;
-        dontBuild = true;
-        dontFixup = true;
-        installPhase = ''
-          git apply --whitespace=nowarn ${patch}
-          cp -R . $out
-        '';
-      }
-    else
-      src;
+    lib.optionalString (builtins.pathExists file) ''
+      ${lib.getExe final.buildPackages.gitMinimal} apply --whitespace=nowarn ${builtins.path { path = file; }}
+    '';
 
   updateScript = pname: [
     "scripts/update.py"
@@ -35,15 +22,13 @@ let
   ];
 
   kdeSource =
-    pname: pin:
-    patched pname (
-      final.fetchFromGitLab {
-        domain = "invent.kde.org";
-        owner = dirOf pin.path;
-        repo = baseNameOf pin.path;
-        inherit (pin) rev hash;
-      }
-    )
+    _: pin:
+    final.fetchFromGitLab {
+      domain = "invent.kde.org";
+      owner = dirOf pin.path;
+      repo = baseNameOf pin.path;
+      inherit (pin) rev hash;
+    }
     // {
       inherit (pin) version;
     };
@@ -64,6 +49,7 @@ let
       // {
         inherit src;
         inherit (pin) version;
+        prePatch = applyPatch args.pname + args.prePatch or "";
         passthru = args.passthru or { } // {
           updateScript = updateScript args.pname;
         };
@@ -73,6 +59,7 @@ let
           inherit (args) pname cargoRoot;
           inherit (pin) version;
           inherit src;
+          prePatch = applyPatch args.pname;
           hash = pin.cargoHash or lib.fakeHash;
         };
       }
@@ -97,7 +84,7 @@ let
       lib.genAttrs pins.qt (
         pname:
         qprev.${pname}.overrideAttrs (old: {
-          src = patched pname old.src;
+          prePatch = applyPatch pname + old.prePatch or "";
           separateDebugInfo = false;
         })
       )
@@ -133,6 +120,7 @@ in
 
       plasma-studio = kfinal.callPackage ./pkgs/plasma-studio.nix {
         src = sources.plasma-studio;
+        prePatch = applyPatch "plasma-studio";
         updateScript = updateScript "plasma-studio";
       };
     }

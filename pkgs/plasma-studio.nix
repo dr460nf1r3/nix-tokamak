@@ -27,12 +27,13 @@
   nv-codec-headers,
   zlib,
   src,
+  prePatch,
   updateScript,
 }:
 stdenv.mkDerivation {
   pname = "plasma-studio";
   inherit (src) version;
-  inherit src;
+  inherit src prePatch;
 
   nativeBuildInputs = [
     cmake
