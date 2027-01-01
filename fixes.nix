@@ -61,6 +61,11 @@ in
     '';
   };
 
+  # The check cannot see the QML modules that Kirigami registers at runtime.
+  kirigami = _: {
+    dontQmlLint = true;
+  };
+
   krdp = args: {
     patches = dropPatches [ "hardcode-openssl-path.patch" ] args;
   };
@@ -71,6 +76,15 @@ in
     // {
       extraNativeBuildInputs = args.extraNativeBuildInputs or [ ] ++ [ pkgs.buildPackages.pkg-config ];
     };
+
+  # The patched protocol puts a new event before the two that KWayland handles.
+  kwayland = args: {
+    postPatch = appendPostPatch args ''
+      substituteInPlace src/client/plasmashell.cpp \
+        --replace-fail 's_listener = {autoHidingPanelHiddenCallback,' \
+          's_listener = {[](void *, org_kde_plasma_surface *, int32_t, int32_t) { }, autoHidingPanelHiddenCallback,'
+    '';
+  };
 
   kwin = args: {
     patches = dropPatches [

@@ -99,6 +99,16 @@ in
 {
   qt6 = patchQt prev.qt6;
 
+  libsForQt5 = prev.libsForQt5.overrideScope (
+    _: qprev: {
+      __internalKF5 = qprev.__internalKF5.overrideScope (
+        _: kf5prev: {
+          kwayland = kf5prev.kwayland.overrideAttrs fixes.kwayland;
+        }
+      );
+    }
+  );
+
   kdePackages = prev.kdePackages.overrideScope (
     kfinal: kprev: {
       sources = kprev.sources // sources;
