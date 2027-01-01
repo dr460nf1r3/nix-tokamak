@@ -98,7 +98,13 @@ in
     extraNativeBuildInputs = args.extraNativeBuildInputs or [ ] ++ [ pkgs.buildPackages.shaderc ];
   };
 
-  libplasma = addInputs [ kdePackages.union ];
+  # The patch orders a build target that has a new name now.
+  libplasma =
+    args:
+    addInputs [ kdePackages.union ] args
+    // {
+      patches = dropPatches [ "rb-extracomponents.patch" ] args;
+    };
 
   plasma-bigscreen = addInputs [ kdePackages.qtwayland ];
 
