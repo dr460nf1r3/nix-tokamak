@@ -90,6 +90,10 @@ let
       )
       // {
         qtModule = args: qprev.qtModule ({ separateDebugInfo = false; } // args);
+        # Gradient ignores the timeout in meta and stops builds after four hours.
+        qtwebengine = qprev.qtwebengine.overrideAttrs (old: {
+          inherit (old.meta) timeout;
+        });
       }
     )
     // {
