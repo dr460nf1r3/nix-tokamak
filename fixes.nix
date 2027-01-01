@@ -24,6 +24,11 @@ let
   addInputs = inputs: args: {
     extraBuildInputs = args.extraBuildInputs or [ ] ++ inputs;
   };
+
+  # For QML modules, which the importing package needs at runtime too.
+  propagateInputs = inputs: args: {
+    extraPropagatedBuildInputs = args.extraPropagatedBuildInputs or [ ] ++ inputs;
+  };
 in
 {
   extra-cmake-modules = args: {
@@ -74,6 +79,8 @@ in
     patches = dropPatches [ "hardcode-openssl-path.patch" ] args;
   };
 
+  kscreen = propagateInputs [ kdePackages.plasma-workspace ];
+
   kscreenlocker =
     args:
     addInputs [ pkgs.libxcrypt ] args
@@ -101,7 +108,7 @@ in
   # The patch orders a build target that has a new name now.
   libplasma =
     args:
-    addInputs [ kdePackages.union ] args
+    propagateInputs [ kdePackages.union ] args
     // {
       patches = dropPatches [ "rb-extracomponents.patch" ] args;
     };
@@ -192,6 +199,8 @@ in
         substituteInPlace startkde/kded-x11/configurator/configurator.cpp \
           --replace-fail '"xrdb"' '"${lib.getExe pkgs.xrdb}"'
       '';
+      # The check wants a module of plasma-pa, which needs plasma-workspace to build.
+      dontQmlLint = true;
     };
 
   # It also ships styles for modules that exist only at runtime or in kirigami-addons.
@@ -204,6 +213,7 @@ in
       kdePackages.qtwayland
       pkgs.wayland
     ] args
+    // propagateInputs [ kdePackages.kirigami-addons ] args
     // {
       dontQmlLint = true;
     };
