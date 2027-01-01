@@ -121,6 +121,10 @@ in
       substituteInPlace applets/taskmanager/main.xml \
         --replace-fail 'applications:org.kde.discover.desktop,' ""
     '';
+    # See plasma-workspace.
+    postInstall = args.postInstall or "" + ''
+      rm -r $out/share/wayland-sessions
+    '';
   };
 
   plasma-dialer = addInputs [
@@ -198,6 +202,16 @@ in
           --replace-fail '"fc-match"' '"${lib.getExe' pkgs.fontconfig "fc-match"}"'
         substituteInPlace startkde/kded-x11/configurator/configurator.cpp \
           --replace-fail '"xrdb"' '"${lib.getExe pkgs.xrdb}"'
+      '';
+      # KDE moved the login session to plasma-desktop, where its paths are wrong for Nix.
+      # The Plasma module of nixpkgs still takes it from here.
+      postInstall = args.postInstall + ''
+        session=$out/share/wayland-sessions/plasma.desktop
+        install -Dm644 ${kdePackages.sources.plasma-desktop}/login-sessions/plasmawayland.desktop.cmake $session
+        substituteInPlace $session \
+          --replace-fail '@CMAKE_INSTALL_FULL_LIBEXECDIR@' "$out/libexec" \
+          --replace-fail "\''${CMAKE_INSTALL_FULL_BINDIR}" "$out/bin" \
+          --replace-fail "\''${PROJECT_VERSION}" "$version"
       '';
       # The check wants a module of plasma-pa, which needs plasma-workspace to build.
       dontQmlLint = true;
