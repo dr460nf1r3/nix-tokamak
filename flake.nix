@@ -40,6 +40,21 @@
         overlays = [ self.overlays.default ];
       };
 
+      # Packages for the binary cache, without the config files that a system build adds.
+      hydraJobs.${system} =
+        let
+          inherit (self.legacyPackages.${system}) calamares-nixos kdePackages;
+
+          installed = lib.filter (
+            package: kdePackages ? ${lib.getName package}
+          ) self.nixosConfigurations.iso.config.environment.systemPackages;
+        in
+        lib.listToAttrs (map (package: lib.nameValuePair (lib.getName package) package) installed)
+        // {
+          inherit calamares-nixos;
+          inherit (kdePackages) ksshaskpass;
+        };
+
       # Input of scripts/update.py.
       upstream = {
         versions = lib.filterAttrs (_: version: version != null) (

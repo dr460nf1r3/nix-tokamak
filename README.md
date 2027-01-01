@@ -75,6 +75,8 @@ If a patch from nixpkgs no longer applies to the new KDE commit, adapt it in `fi
 
 [Gradient](https://wavelens.github.io/gradient) builds the flake on GitHub Actions through `.github/workflows/gradient-worker.yml`. The Gradient server starts this workflow, it does not run on a push.
 
+Set the wildcard of the Gradient task to `hydraJobs.x86_64-linux.*`. It selects the packages that the ISO installs, but not the ISO image or the system configuration.
+
 GitHub ends a job after 6 hours, which is probably too short for QtWebEngine. The workflow therefore does not offer the `big-parallel` system feature, and packages that require it need a [remote worker](https://wavelens.github.io/gradient/guides/remote-worker/) that does.
 
 ## Known issues
