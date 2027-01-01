@@ -334,6 +334,12 @@
       "hash": "sha256-b24txFy9Gv4pNs0WGTqYKRT5FNQncJIzpGmMcYWSb8Q=",
       "version": "6.33.0-unstable-2026-12-29"
     },
+    "kemoji": {
+      "path": "libraries/kemoji",
+      "rev": "ed9a7182ff2d8939ec5af47d3c8f5d42a284e009",
+      "hash": "sha256-DNIbmIzT+D9Vee+V49gbnvmgXDaQ4csUkLad45IqYz8=",
+      "version": "0-unstable-2026-12-31"
+    },
     "kfilemetadata": {
       "path": "frameworks/kfilemetadata",
       "rev": "0846369df02caffa7b4ac3d7ae9ca9ff27787c15",
@@ -896,7 +902,9 @@
       "path": "plasma/plasma-login-manager",
       "rev": "4f2f360be8e26b7049921b4423a685a0a3663c7a",
       "hash": "sha256-/HwKMklYaDU4aqx4Q64IC+4PgXgOIdjrBUbesmT1Usw=",
-      "version": "6.8.4-unstable-2026-12-31"
+      "version": "6.8.4-unstable-2026-12-31",
+      "cargoHash": "sha256-bdcduRoShdOsoEzotpr+dwUYQlQaNfFS9Ssg4I85m2g=",
+      "extraCargoHash": "sha256-hdetv5FRwtIqJza7VpKw6yD1KQ2zATb2J//shaJrdiU="
     },
     "plasma-mobile": {
       "path": "plasma/plasma-mobile",

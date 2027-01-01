@@ -1,3 +1,4 @@
+{ cargoVendor }:
 pkgs:
 let
   inherit (pkgs) lib kdePackages;
@@ -38,15 +39,18 @@ in
     '';
   };
 
-  kde-gtk-config = args: {
-    patches = dropPatches [ "0001-gsettings-schemas-path.patch" ] args;
-    postPatch = appendPostPatch args ''
-      substituteInPlace kded/gtkconfig.cpp \
-        --replace-fail '    restoreHighContrast();' \
-          '    qputenv("XDG_DATA_DIRS", QByteArray(GSETTINGS_SCHEMAS_PATH ":") + qgetenv("XDG_DATA_DIRS"));
-          restoreHighContrast();'
-    '';
-  };
+  kde-gtk-config =
+    args:
+    addInputs [ pkgs.gtk4 ] args
+    // {
+      patches = dropPatches [ "0001-gsettings-schemas-path.patch" ] args;
+      postPatch = appendPostPatch args ''
+        substituteInPlace kded/gtkconfig.cpp \
+          --replace-fail '    restoreHighContrast();' \
+            '    qputenv("XDG_DATA_DIRS", QByteArray(GSETTINGS_SCHEMAS_PATH ":") + qgetenv("XDG_DATA_DIRS"));
+            restoreHighContrast();'
+      '';
+    };
 
   kinfocenter = args: {
     patches = dropFiles "0001-tool-paths.patch" [
@@ -93,6 +97,8 @@ in
     ] args;
   };
 
+  libplasma = addInputs [ kdePackages.union ];
+
   plasma-bigscreen = addInputs [ kdePackages.qtwayland ];
 
   plasma-desktop = args: {
@@ -108,7 +114,46 @@ in
     kdePackages.qtwayland
   ];
 
-  plasma-keyboard = addInputs [ kdePackages.qtwayland ];
+  plasma-keyboard = addInputs [
+    kdePackages.kemoji
+    kdePackages.plasma-wayland-protocols
+    kdePackages.qtmultimedia
+    kdePackages.qtwayland
+    pkgs.anthy
+    pkgs.libchewing
+    pkgs.libhangul
+    pkgs.libpinyin
+    pkgs.libxkbcommon
+    pkgs.wayland
+  ];
+
+  plasma-login-manager =
+    args:
+    let
+      extraCargoDeps = cargoVendor "plasma-login-manager" "src/failure" "extraCargoHash";
+    in
+    addInputs [
+      pkgs.corrosion
+      pkgs.libxau
+      pkgs.systemd
+    ] args
+    // {
+      cargoRoot = "src/daemon/pam_plasmalogin_loadkey";
+      extraNativeBuildInputs = args.extraNativeBuildInputs or [ ] ++ [
+        pkgs.buildPackages.cargo
+        pkgs.buildPackages.rustc
+        pkgs.rustPlatform.bindgenHook
+        pkgs.rustPlatform.cargoSetupHook
+      ];
+      postPatch = appendPostPatch args ''
+        cp -rn ${extraCargoDeps}/source-registry-0/. $cargoDepsCopy/source-registry-0/
+        substituteInPlace src/daemon/pam_plasmalogin_loadkey/src/lib.rs \
+          --replace-fail /usr/bin/systemd-creds ${lib.getExe' pkgs.systemd "systemd-creds"}
+        substituteInPlace src/failure/src/main.rs \
+          --replace-fail /usr/share/locale $out/share/locale
+      '';
+      passthru = { inherit extraCargoDeps; };
+    };
 
   plasma-nm = addInputs [
     kdePackages.bluez-qt
@@ -142,11 +187,19 @@ in
       '';
     };
 
-  union = addInputs [
-    kdePackages.kdecoration
-    kdePackages.kwindowsystem
-    kdePackages.plasma-wayland-protocols
-    kdePackages.qtwayland
-    pkgs.wayland
-  ];
+  # It also ships styles for modules that exist only at runtime or in kirigami-addons.
+  union =
+    args:
+    addInputs [
+      kdePackages.kdecoration
+      kdePackages.kwindowsystem
+      kdePackages.plasma-wayland-protocols
+      kdePackages.qtwayland
+      pkgs.wayland
+    ] args
+    // {
+      dontQmlLint = true;
+    };
+
+  xdg-desktop-portal-kde = addInputs [ pkgs.libei ];
 }

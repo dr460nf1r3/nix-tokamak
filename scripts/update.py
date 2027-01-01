@@ -21,7 +21,10 @@ GITLAB = "https://invent.kde.org/api/v4/projects"
 COMMIT = r'href="https://invent\.kde\.org/([\w/.+-]+?)/-/commit/([0-9a-f]{40})"'
 QT_TAG = r'href="https://github\.com/qt/\w+/commit/[0-9a-f]{40}"[^>]*>\s*v([\d.]+)'
 TOKAMAK = ("tokamak-office", "tokamak-theme", "tokamak-system")
-CARGO = ("akonadi-search", "cxx-rust-cssparser", "kdepim-addons", "kdeplasma-addons")
+CARGO = dict.fromkeys(
+    ("akonadi-search", "cxx-rust-cssparser", "kdepim-addons", "kdeplasma-addons"),
+    {"cargoHash": "cargoDeps"},
+) | {"plasma-login-manager": {"cargoHash": "cargoDeps", "extraCargoHash": "extraCargoDeps"}}
 
 
 def fetch(url):
@@ -87,9 +90,9 @@ def update_tokamak(name, old):
         return {"rev": rev, "hash": run("nix", "hash", "path", tree).strip(), "version": f"0-unstable-{date}"}
 
 
-def cargo_hash(name):
-    attribute = f"path:{ROOT}#legacyPackages.x86_64-linux.kdePackages.{name}.cargoDeps.vendorStaging"
-    result = subprocess.run(["nix", "build", "--no-link", attribute], stderr=subprocess.PIPE, text=True)
+def cargo_hash(name, attribute):
+    installable = f"path:{ROOT}#legacyPackages.x86_64-linux.kdePackages.{name}.{attribute}.vendorStaging"
+    result = subprocess.run(["nix", "build", "--no-link", installable], stderr=subprocess.PIPE, text=True)
     got = re.search(r"got:\s+(sha256-\S+)", result.stderr)
     if not got:
         raise RuntimeError(result.stderr[-2000:])
@@ -148,7 +151,8 @@ def main():
     save()
     for name in stale:
         try:
-            kde[name]["cargoHash"] = cargo_hash(name)
+            for key, attribute in CARGO[name].items():
+                kde[name][key] = cargo_hash(name, attribute)
         except RuntimeError as error:
             failed[name] = error
         save()

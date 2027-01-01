@@ -28,6 +28,12 @@ in
 
         services.desktopManager.plasma6.enable = true;
 
+        # Loaded at runtime by video wallpapers and the weather applet.
+        environment.systemPackages = [
+          kdePackages.qtmultimedia
+          kdePackages.qtgraphs
+        ];
+
         security.pam.services = lib.genAttrs [ "kde-pin" "kde-pattern" ] (_: {
           text = "auth required ${kdePackages.kscreenlocker}/lib/security/pam_kscreenlocker_pin.so";
         });

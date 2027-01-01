@@ -35,36 +35,39 @@ let
 
   sources = lib.mapAttrs kdeSource pins.kde;
 
-  fixes = import ./fixes.nix final;
+  cargoVendor =
+    pname: cargoRoot: hash:
+    final.rustPlatform.fetchCargoVendor {
+      inherit pname cargoRoot;
+      inherit (pins.kde.${pname}) version;
+      src = sources.${pname};
+      prePatch = applyPatch pname;
+      hash = pins.kde.${pname}.${hash} or lib.fakeHash;
+    };
+
+  fixes = import ./fixes.nix { inherit cargoVendor; } final;
 
   overrideKde =
-    args:
+    original:
     let
-      src = sources.${args.pname};
-      pin = pins.kde.${args.pname};
+      inherit (original) pname;
+      args = original // (fixes.${pname} or (_: { })) original;
     in
-    if sources ? ${args.pname} then
+    if sources ? ${pname} then
       args
-      // (fixes.${args.pname} or (_: { })) args
       // {
-        inherit src;
-        inherit (pin) version;
-        prePatch = applyPatch args.pname + args.prePatch or "";
+        src = sources.${pname};
+        inherit (pins.kde.${pname}) version;
+        prePatch = applyPatch pname + args.prePatch or "";
         passthru = args.passthru or { } // {
-          updateScript = updateScript args.pname;
+          updateScript = updateScript pname;
         };
       }
-      // lib.optionalAttrs (args ? cargoDeps) {
-        cargoDeps = final.rustPlatform.fetchCargoVendor {
-          inherit (args) pname cargoRoot;
-          inherit (pin) version;
-          inherit src;
-          prePatch = applyPatch args.pname;
-          hash = pin.cargoHash or lib.fakeHash;
-        };
+      // lib.optionalAttrs (args ? cargoRoot) {
+        cargoDeps = cargoVendor pname args.cargoRoot "cargoHash";
       }
     else
-      args;
+      original;
 
   tokamakSource =
     pname:
@@ -120,6 +123,8 @@ in
       mkKdeDerivation = args: kprev.mkKdeDerivation ({ separateDebugInfo = false; } // overrideKde args);
 
       qca = kprev.qca.overrideAttrs { separateDebugInfo = false; };
+
+      kemoji = kfinal.callPackage ./pkgs/kemoji.nix { };
 
       tokamak-theme = kfinal.callPackage ./pkgs/tokamak-theme.nix {
         src = tokamakSource "tokamak-theme";

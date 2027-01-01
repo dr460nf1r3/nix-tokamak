@@ -65,7 +65,7 @@
           lib.importJSON "${nixpkgs}/pkgs/kde/generated/projects.json"
         );
 
-        master = releaseSet "frameworks" ++ releaseSet "plasma";
+        master = releaseSet "frameworks" ++ releaseSet "plasma" ++ [ "kemoji" ];
       };
 
       packages.${system} = {

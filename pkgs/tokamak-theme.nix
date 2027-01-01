@@ -1,24 +1,33 @@
 {
   lib,
-  stdenvNoCC,
+  stdenv,
   cmake,
   extra-cmake-modules,
   kpackage,
+  qtbase,
   src,
   session,
   updateScript,
 }:
-stdenvNoCC.mkDerivation {
+stdenv.mkDerivation {
   pname = "tokamak-theme";
   inherit (src) version;
   inherit src;
+
+  # Finding Qt fails in CMake unless a compiler language is enabled.
+  postPatch = ''
+    substituteInPlace CMakeLists.txt --replace-fail "LANGUAGES NONE" "LANGUAGES CXX"
+  '';
 
   nativeBuildInputs = [
     cmake
     extra-cmake-modules
   ];
 
-  buildInputs = [ kpackage ];
+  buildInputs = [
+    kpackage
+    qtbase
+  ];
 
   cmakeFlags = [ "-DBUILD_TESTING=OFF" ];
 
