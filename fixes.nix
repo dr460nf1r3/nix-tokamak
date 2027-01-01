@@ -95,6 +95,7 @@ in
       "plasma-setup-xwayland-path.patch"
       "610e4f3b0fa4c97838f28c981321e8ec2068aef2.diff"
     ] args;
+    extraNativeBuildInputs = args.extraNativeBuildInputs or [ ] ++ [ pkgs.buildPackages.shaderc ];
   };
 
   libplasma = addInputs [ kdePackages.union ];
