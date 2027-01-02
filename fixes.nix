@@ -24,6 +24,11 @@ let
   addInputs = inputs: args: {
     extraBuildInputs = args.extraBuildInputs or [ ] ++ inputs;
   };
+
+  # For QML modules, which the importing package needs at runtime too.
+  propagateInputs = inputs: args: {
+    extraPropagatedBuildInputs = args.extraPropagatedBuildInputs or [ ] ++ inputs;
+  };
 in
 {
   extra-cmake-modules = args: {
@@ -74,6 +79,8 @@ in
     patches = dropPatches [ "hardcode-openssl-path.patch" ] args;
   };
 
+  kscreen = propagateInputs [ kdePackages.plasma-workspace ];
+
   kscreenlocker =
     args:
     addInputs [ pkgs.libxcrypt ] args
@@ -95,9 +102,16 @@ in
       "plasma-setup-xwayland-path.patch"
       "610e4f3b0fa4c97838f28c981321e8ec2068aef2.diff"
     ] args;
+    extraNativeBuildInputs = args.extraNativeBuildInputs or [ ] ++ [ pkgs.buildPackages.shaderc ];
   };
 
-  libplasma = addInputs [ kdePackages.union ];
+  # The patch orders a build target that has a new name now.
+  libplasma =
+    args:
+    propagateInputs [ kdePackages.union ] args
+    // {
+      patches = dropPatches [ "rb-extracomponents.patch" ] args;
+    };
 
   plasma-bigscreen = addInputs [ kdePackages.qtwayland ];
 
@@ -106,6 +120,10 @@ in
     postPatch = appendPostPatch args ''
       substituteInPlace applets/taskmanager/main.xml \
         --replace-fail 'applications:org.kde.discover.desktop,' ""
+    '';
+    # See plasma-workspace.
+    postInstall = args.postInstall or "" + ''
+      rm -r $out/share/wayland-sessions
     '';
   };
 
@@ -185,6 +203,18 @@ in
         substituteInPlace startkde/kded-x11/configurator/configurator.cpp \
           --replace-fail '"xrdb"' '"${lib.getExe pkgs.xrdb}"'
       '';
+      # KDE moved the login session to plasma-desktop, where its paths are wrong for Nix.
+      # The Plasma module of nixpkgs still takes it from here.
+      postInstall = args.postInstall + ''
+        session=$out/share/wayland-sessions/plasma.desktop
+        install -Dm644 ${kdePackages.sources.plasma-desktop}/login-sessions/plasmawayland.desktop.cmake $session
+        substituteInPlace $session \
+          --replace-fail '@CMAKE_INSTALL_FULL_LIBEXECDIR@' "$out/libexec" \
+          --replace-fail "\''${CMAKE_INSTALL_FULL_BINDIR}" "$out/bin" \
+          --replace-fail "\''${PROJECT_VERSION}" "$version"
+      '';
+      # The check wants a module of plasma-pa, which needs plasma-workspace to build.
+      dontQmlLint = true;
     };
 
   # It also ships styles for modules that exist only at runtime or in kirigami-addons.
@@ -197,6 +227,7 @@ in
       kdePackages.qtwayland
       pkgs.wayland
     ] args
+    // propagateInputs [ kdePackages.kirigami-addons ] args
     // {
       dontQmlLint = true;
     };
