@@ -1,8 +1,17 @@
+<p align="center">
+  <a href="https://tokam.ac/"><img src="https://tokam.ac/source/assets/icon.svg" alt="Tokamak logo" height="120"></a>
+</p>
+
 # nix-tokamak
+
+[![Build status](https://public.gradient.ci/api/v1/tasks/nix-tokamak/nix-tokamak/badge)](https://public.gradient.ci/project/nix-tokamak)
+[![nixpkgs unstable](https://img.shields.io/badge/nixpkgs-unstable-5277C3?logo=nixos&logoColor=white)](https://github.com/NixOS/nixpkgs/tree/nixos-unstable)
+[![Last commit](https://img.shields.io/github/last-commit/dr460nf1r3/nix-tokamak)](https://github.com/dr460nf1r3/nix-tokamak/commits/main)
+[![License](https://img.shields.io/github/license/dr460nf1r3/nix-tokamak)](LICENSE)
 
 A Nix flake that builds [Tokamak](https://tokam.ac/), a fork of KDE Plasma by Niccolò Venerandi, from source. It contains an overlay, a NixOS module and an installer ISO. This is not an official Tokamak project.
 
-The overlay replaces KDE Frameworks, Plasma and parts of KDE Gear in `kdePackages` with the KDE commits that Tokamak is based on, and applies the Tokamak patches to them. It also patches _qtbase_ and _qtdeclarative_.
+The overlay replaces KDE Frameworks, Plasma and parts of KDE Gear in `kdePackages` with the KDE commits that Tokamak is based on, and applies the Tokamak patches to them. It also patches _qtbase_, _qtdeclarative_ and Mesa.
 
 > [!WARNING]
 > The full build is still in progress and the ISO has not been booted yet. Do not install it on a system you depend on.
