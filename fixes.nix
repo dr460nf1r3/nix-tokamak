@@ -58,6 +58,10 @@ in
     };
 
   kinfocenter = args: {
+    # The postPatch of nixpkgs looks for "aha" between spaces.
+    prePatch = ''
+      substituteInPlace kcms/firmware_security/fwupdmgr.sh --replace-fail '| aha' '| aha '
+    '';
     patches = dropFiles "0001-tool-paths.patch" [
       "kcms/firmware_security/main.cpp"
       "kcms/network/main.cpp"

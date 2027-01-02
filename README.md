@@ -2,12 +2,14 @@
   <a href="https://tokam.ac/"><img src="https://tokam.ac/source/assets/icon.svg" alt="Tokamak logo" height="120"></a>
 </p>
 
-# nix-tokamak
+<h1 align="center">nix-tokamak</h1>
 
-[![Build status](https://public.gradient.ci/api/v1/tasks/nix-tokamak/nix-tokamak/badge)](https://public.gradient.ci/project/nix-tokamak)
-[![nixpkgs unstable](https://img.shields.io/badge/nixpkgs-unstable-5277C3?logo=nixos&logoColor=white)](https://github.com/NixOS/nixpkgs/tree/nixos-unstable)
-[![Last commit](https://img.shields.io/github/last-commit/dr460nf1r3/nix-tokamak)](https://github.com/dr460nf1r3/nix-tokamak/commits/main)
-[![License](https://img.shields.io/github/license/dr460nf1r3/nix-tokamak)](LICENSE)
+<p align="center">
+  <a href="https://public.gradient.ci/project/nix-tokamak"><img src="https://public.gradient.ci/api/v1/tasks/nix-tokamak/nix-tokamak/badge" alt="Build status"></a>
+  <a href="https://github.com/NixOS/nixpkgs/tree/nixos-unstable"><img src="https://img.shields.io/badge/nixpkgs-unstable-5277C3?logo=nixos&amp;logoColor=white" alt="nixpkgs unstable"></a>
+  <a href="https://github.com/dr460nf1r3/nix-tokamak/commits/main"><img src="https://img.shields.io/github/last-commit/dr460nf1r3/nix-tokamak" alt="Last commit"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/dr460nf1r3/nix-tokamak" alt="License"></a>
+</p>
 
 A Nix flake that builds [Tokamak](https://tokam.ac/), a fork of KDE Plasma by Niccolò Venerandi, from source. It contains an overlay, a NixOS module and an installer ISO. This is not an official Tokamak project.
 
@@ -64,8 +66,31 @@ The cache contains the patched packages. Add it to your system configuration and
 | --- | --- | --- |
 | `services.desktopManager.tokamak.enable` | `false` | Enables Plasma with the Tokamak patches |
 | `services.desktopManager.tokamak.style.enable` | `true` | Makes the Tokamak theme, fonts and Union style the default for new users |
+| `services.desktopManager.tokamak.specialisation.enable` | `false` | Adds a separate boot entry with Tokamak and leaves the normal system unchanged |
+| `services.desktopManager.tokamak.specialisation.user` | `null` | Name of an additional user that exists only in this boot entry |
 
 The module also creates the PAM services `kde-pin` and `kde-pattern`, which the lock screen needs to unlock with a PIN or a pattern.
+
+### Trying Tokamak next to another desktop
+
+To keep your current desktop, leave `services.desktopManager.tokamak.enable` off and use a [specialisation](https://wiki.nixos.org/wiki/Specialisation) with its own user, so Tokamak does not change the settings in your home directory:
+
+```nix
+{
+  services.desktopManager.tokamak.specialisation = {
+    enable = true;
+    user = "tokamak";
+  };
+
+  specialisation.tokamak.configuration.users.users.tokamak.hashedPassword = "<hashed_password>";
+}
+```
+
+where `<hashed_password>` is the output of `mkpasswd`. Then choose the entry with "tokamak" in the boot menu and log in as this user.
+
+> [!NOTE]
+> - Set the password in the configuration. NixOS forgets a password set with `passwd` when the normal system starts.
+> - The user is not an administrator. Add `"wheel"` to its `extraGroups` to allow `sudo`.
 
 ## Usage
 
