@@ -26,15 +26,12 @@
   cups,
   poppler-utils,
   libreoffice-unwrapped,
+  libreoffice-sdk,
   src,
   updateScript,
 }:
 let
-  libreoffice = libreoffice-unwrapped.overrideAttrs (old: {
-    configureFlags = lib.remove "--disable-odk" old.configureFlags ++ [ "--enable-odk" ];
-  });
-
-  libreofficeDir = "${libreoffice}/lib/libreoffice";
+  programDir = "${libreoffice-unwrapped}/lib/libreoffice/program";
 in
 stdenv.mkDerivation {
   pname = "tokamak-office";
@@ -71,10 +68,10 @@ stdenv.mkDerivation {
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_TESTING" false)
-    (lib.cmakeFeature "LIBREOFFICE_PROGRAM_DIR" "${libreofficeDir}/program")
-    (lib.cmakeFeature "LIBREOFFICE_INCLUDE_DIR" "${libreofficeDir}/sdk/include")
-    (lib.cmakeFeature "LIBREOFFICEKIT_INCLUDE_DIR" "${libreoffice}/include")
-    (lib.cmakeFeature "CPPUMAKER" "${libreofficeDir}/sdk/bin/cppumaker")
+    (lib.cmakeFeature "LIBREOFFICE_PROGRAM_DIR" programDir)
+    (lib.cmakeFeature "LIBREOFFICE_INCLUDE_DIR" "${libreoffice-sdk}/include")
+    (lib.cmakeFeature "LIBREOFFICEKIT_INCLUDE_DIR" "${libreoffice-unwrapped}/include")
+    (lib.cmakeFeature "CPPUMAKER" "${libreoffice-sdk}/bin/cppumaker")
   ];
 
   qtWrapperArgs = [
@@ -86,7 +83,7 @@ stdenv.mkDerivation {
     }"
   ];
 
-  passthru = { inherit libreoffice updateScript; };
+  passthru = { inherit updateScript; };
 
   meta = {
     description = "Text documents, spreadsheets and presentations with LibreOffice as the engine";

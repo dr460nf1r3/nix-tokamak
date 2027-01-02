@@ -112,13 +112,16 @@ The image is in the `result/iso/` directory. See [Booting from a USB flash drive
 
 ## Known issues
 
-- Tokamak Office and Plasma Studio are packaged as `kdePackages.tokamak-office` and `kdePackages.plasma-studio`, but have not been built yet.
+- Tokamak Office and Plasma Studio are on the ISO, but the module does not install them. Add `kdePackages.tokamak-office` or `kdePackages.plasma-studio` to `environment.systemPackages` to get them on your system.
+- Tokamak Office needs LibreOffice 26.2, which no longer gets security fixes.
 
 ## License
 
 The Nix files and scripts in this repository are licensed under the GNU General Public License, version 3 or later. See `LICENSE`.
 
 The files in `patches/` are changes to KDE and Qt and keep the licenses of the files they change. See [the patches README](patches/README.md#license).
+
+The recipe in `pkgs/libreoffice/` comes from [nixpkgs](https://github.com/NixOS/nixpkgs/tree/nixos-26.05/pkgs/applications/office/libreoffice) and keeps its MIT license.
 
 ## See also
 

@@ -24,7 +24,7 @@
   libraw,
   libsecret,
   libva,
-  nv-codec-headers,
+  nv-codec-headers-13,
   zlib,
   src,
   prePatch,
@@ -62,9 +62,15 @@ stdenv.mkDerivation {
     libraw
     libsecret
     libva
-    nv-codec-headers
+    nv-codec-headers-13
     zlib
   ];
+
+  # CMake copies the QML plugins from the build directory and keeps their build RPATH.
+  preFixup = ''
+    find $out/lib/qt6/qml -name '*.so' \
+      -exec patchelf --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE" {} +
+  '';
 
   passthru = { inherit updateScript; };
 

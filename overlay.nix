@@ -111,6 +111,11 @@ in
     prePatch = applyPatch "mesa" + old.prePatch or "";
   });
 
+  # Tokamak Office needs the dialog interface that LibreOffice 26.8 removed.
+  tokamak-libreoffice = (final.callPackage ./pkgs/libreoffice { }).overrideAttrs {
+    doCheck = false;
+  };
+
   libsForQt5 = prev.libsForQt5.overrideScope (
     _: qprev: {
       __internalKF5 = qprev.__internalKF5.overrideScope (
@@ -139,6 +144,10 @@ in
 
       tokamak-office = kfinal.callPackage ./pkgs/tokamak-office.nix {
         src = tokamakSource "tokamak-office";
+        libreoffice-unwrapped = final.tokamak-libreoffice;
+        libreoffice-sdk = final.callPackage ./pkgs/libreoffice-sdk.nix {
+          libreoffice-unwrapped = final.tokamak-libreoffice;
+        };
         updateScript = updateScript "tokamak-office";
       };
 
