@@ -19,7 +19,7 @@ PINS = ROOT / "pins.json"
 SITE = "https://tokam.ac"
 GITLAB = "https://invent.kde.org/api/v4/projects"
 COMMIT = r'href="https://invent\.kde\.org/([\w/.+-]+?)/-/commit/([0-9a-f]{40})"'
-QT_TAG = r'href="https://github\.com/qt/\w+/commit/[0-9a-f]{40}"[^>]*>\s*v([\d.]+)'
+RELEASE = r'href="https://[^"]+/commit/[0-9a-f]{40}"[^>]*>\s*(?:v|mesa-)([\d.]+)'
 TOKAMAK = ("tokamak-office", "tokamak-theme", "tokamak-system")
 CARGO = dict.fromkeys(
     ("akonadi-search", "cxx-rust-cssparser", "kdepim-addons", "kdeplasma-addons"),
@@ -62,9 +62,9 @@ def pin_commit(name, path, commit, versions, old):
 def update_changed(name, versions, old):
     page = fetch(f"{SITE}/source/{name}/index.html").decode()
     (ROOT / f"patches/{name}.patch").write_bytes(fetch(f"{SITE}/source/{name}/{name}.patch"))
-    if qt := re.search(QT_TAG, page):
-        if qt[1] != versions[name]:
-            raise RuntimeError(f"patched for {qt[1]}, nixpkgs has {versions[name]}")
+    if release := re.search(RELEASE, page):
+        if release[1] != versions[name]:
+            raise RuntimeError(f"patched for {release[1]}, nixpkgs has {versions[name]}")
         return None
     return update_same(name, *re.search(COMMIT, page).groups(), versions, old)
 
@@ -132,7 +132,8 @@ def main():
         if name in TOKAMAK:
             pins["tokamak"][name] = job.result()
         elif job.result() is None:
-            pins["qt"] = sorted({*pins["qt"], name})
+            if name != "mesa":
+                pins["qt"] = sorted({*pins["qt"], name})
         else:
             if name in CARGO and "cargoHash" not in job.result():
                 stale.append(name)

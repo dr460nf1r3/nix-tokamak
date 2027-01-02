@@ -32,7 +32,22 @@ where `<hostname>` is the name of your system.
 
 > [!NOTE]
 > - The patches are made for the nixpkgs revision in `flake.lock`. Another revision can have a different Qt version, for which the Qt patches may not apply.
-> - Patched Qt changes every package that uses Qt 6, including QtWebEngine. Without a binary cache, your system compiles all of them.
+> - Patched Qt changes every package that uses Qt 6, including QtWebEngine. Without the [binary cache](#binary-cache), your system compiles all of them.
+
+### Binary cache
+
+The cache contains the patched packages. Add it to your system configuration and switch to it before you enable Tokamak:
+
+```nix
+{
+  nix.settings = {
+    extra-substituters = [ "https://public.gradient.ci/cache/dr460nf1r3" ];
+    extra-trusted-public-keys = [
+      "public.gradient.ci-dr460nf1r3:wi7zM1kLtyeSSg7jyrHIHdnQJY4ZKuYTcySWfhTOnk8="
+    ];
+  };
+}
+```
 
 ## Configuration
 
@@ -47,37 +62,19 @@ The module also creates the PAM services `kde-pin` and `kde-pattern`, which the 
 
 ### Building the ISO
 
-Build the `iso` package:
+There is no ISO to download. Build it on an `x86_64-linux` system with [Nix](https://nixos.org/download/):
 
 ```console
-$ nix build github:dr460nf1r3/nix-tokamak#iso
+# nix build github:dr460nf1r3/nix-tokamak#iso \
+    --extra-experimental-features "nix-command flakes" \
+    --extra-substituters https://public.gradient.ci/cache/dr460nf1r3 \
+    --extra-trusted-public-keys public.gradient.ci-dr460nf1r3:wi7zM1kLtyeSSg7jyrHIHdnQJY4ZKuYTcySWfhTOnk8=
 ```
 
-The image is in the `result/iso/` directory.
+The image is in the `result/iso/` directory. See [Booting from a USB flash drive](https://nixos.org/manual/nixos/stable/#sec-booting-from-usb) in the NixOS manual for how to write it to a drive.
 
-### Updating
-
-Run the update script in a clone of this repository:
-
-```console
-$ nix run .#update
-```
-
-It updates the nixpkgs input, downloads the current patches and writes the KDE commits to `pins.json`. To update single packages and keep the nixpkgs revision, give their names:
-
-```console
-$ nix run .#update -- kwin plasma-workspace
-```
-
-If a patch from nixpkgs no longer applies to the new KDE commit, adapt it in `fixes.nix`.
-
-### Gradient
-
-[Gradient](https://wavelens.github.io/gradient) builds the flake on GitHub Actions through `.github/workflows/gradient-worker.yml`. The Gradient server starts this workflow, it does not run on a push.
-
-Set the wildcard of the Gradient task to `hydraJobs.x86_64-linux.*`. It selects the packages that the ISO installs, but not the ISO image or the system configuration.
-
-GitHub ends a job after 6 hours, which is probably too short for QtWebEngine. The workflow therefore does not offer the `big-parallel` system feature, and packages that require it need a [remote worker](https://wavelens.github.io/gradient/guides/remote-worker/) that does.
+> [!NOTE]
+> Nix ignores the cache options for users that are not in `trusted-users`, and then compiles everything, including QtWebEngine. Run the command as root, or add the [binary cache](#binary-cache) to your system first.
 
 ## Known issues
 

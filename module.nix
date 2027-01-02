@@ -28,6 +28,8 @@ in
 
         services.desktopManager.plasma6.enable = true;
 
+        hardware.graphics.package = pkgs.tokamak-mesa;
+
         # Loaded at runtime by video wallpapers and the weather applet.
         environment.systemPackages = [
           kdePackages.qtmultimedia

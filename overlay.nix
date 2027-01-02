@@ -106,6 +106,11 @@ in
 {
   qt6 = patchQt prev.qt6;
 
+  # Separate from mesa, so packages that link to it need no rebuild.
+  tokamak-mesa = prev.mesa.overrideAttrs (old: {
+    prePatch = applyPatch "mesa" + old.prePatch or "";
+  });
+
   libsForQt5 = prev.libsForQt5.overrideScope (
     _: qprev: {
       __internalKF5 = qprev.__internalKF5.overrideScope (

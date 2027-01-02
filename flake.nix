@@ -43,7 +43,7 @@
       # Packages for the binary cache, without the config files that a system build adds.
       hydraJobs.${system} =
         let
-          inherit (self.legacyPackages.${system}) calamares-nixos kdePackages;
+          inherit (self.legacyPackages.${system}) calamares-nixos kdePackages tokamak-mesa;
 
           installed = lib.filter (
             package: kdePackages ? ${lib.getName package}
@@ -51,15 +51,19 @@
         in
         lib.listToAttrs (map (package: lib.nameValuePair (lib.getName package) package) installed)
         // {
-          inherit calamares-nixos;
+          inherit calamares-nixos tokamak-mesa;
           inherit (kdePackages) ksshaskpass;
         };
 
       # Input of scripts/update.py.
       upstream = {
-        versions = lib.filterAttrs (_: version: version != null) (
-          lib.genAttrs (builtins.attrNames pkgs.kdePackages) versionOf
-        );
+        versions =
+          lib.filterAttrs (_: version: version != null) (
+            lib.genAttrs (builtins.attrNames pkgs.kdePackages) versionOf
+          )
+          // {
+            mesa = pkgs.mesa.version;
+          };
 
         paths = lib.mapAttrs (_: project: project.repo_path) (
           lib.importJSON "${nixpkgs}/pkgs/kde/generated/projects.json"
